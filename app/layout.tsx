@@ -1,0 +1,93 @@
+import type { Metadata } from "next";
+import { Syne, DM_Sans } from "next/font/google";
+import { ThemeProvider } from "next-themes";
+import "./globals.css";
+
+const syne = Syne({
+  variable: "--font-syne",
+  subsets: ["latin"],
+  weight: ["400", "600", "700"],
+});
+
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
+  subsets: ["latin"],
+  weight: ["300", "400", "500"],
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://hawklab.in"),
+  title: {
+    default: "HawkLab — Sharp Tech. Swift Solutions.",
+    template: "%s | HawkLab",
+  },
+  description:
+    "HawkLab offers laptop repair, IT support, CCTV installation, software development, automation and cloud services in Coimbatore, Tamil Nadu.",
+  keywords: [
+    "IT support Coimbatore",
+    "laptop repair Coimbatore",
+    "CCTV installation Tamil Nadu",
+    "AMC services",
+    "software development Coimbatore",
+    "server setup",
+    "automation services India",
+    "HawkLab",
+  ],
+  openGraph: {
+    url: "https://hawklab.in",
+    siteName: "HawkLab",
+    locale: "en_IN",
+    type: "website",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+};
+
+const localBusinessJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: "HawkLab",
+  url: "https://hawklab.in",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Coimbatore",
+    addressRegion: "Tamil Nadu",
+    addressCountry: "IN",
+  },
+  serviceType: [
+    "Laptop Repair",
+    "IT Support",
+    "CCTV Installation",
+    "Software Development",
+    "Automation",
+    "Cloud Services",
+  ],
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${syne.variable} ${dmSans.variable}`}
+    >
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
+        />
+      </head>
+      <body className="antialiased" style={{ fontFamily: "var(--font-dm-sans, system-ui)" }}>
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
+          {children}
+        </ThemeProvider>
+      </body>
+    </html>
+  );
+}

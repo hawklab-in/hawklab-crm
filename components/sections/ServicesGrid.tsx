@@ -54,7 +54,7 @@ export default function ServicesGrid() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-10">
-          <AnimatePresence mode="popLayout">
+          <AnimatePresence mode="popLayout" initial={false}>
             {visible.map((svc, i) => (
               <motion.div
                 key={svc.slug}
@@ -63,7 +63,6 @@ export default function ServicesGrid() {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.25, delay: i * 0.04 }}
-                viewport={{ once: true }}
               >
                 <Link
                   href={`/services/${svc.slug}`}

@@ -1,17 +1,12 @@
 'use client'
 
 import { useTheme } from 'next-themes'
-import { useEffect, useState } from 'react'
 import { Sun, Moon } from 'lucide-react'
 
 export function ThemeToggle() {
   const { theme, setTheme } = useTheme()
-  const [mounted, setMounted] = useState(false)
 
-  // Only render after mount — prevents hydration mismatch
-  useEffect(() => setMounted(true), [])
-
-  if (!mounted) {
+  if (!theme) {
     // Render same-size placeholder to avoid layout shift
     return (
       <div

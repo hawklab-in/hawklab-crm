@@ -4,7 +4,6 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
-import { SafeImage } from '@/components/ui/SafeImage'
 import { ChevronLeft, Clock } from 'lucide-react'
 
 // Static content for placeholder posts

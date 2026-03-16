@@ -27,7 +27,7 @@ export default function WhyHawkLab() {
             <div className="absolute inset-0 bg-dot-grid bg-dot-28" style={{ opacity: 0.4 }} />
 
             {/* Card A */}
-            <div className="absolute top-6 left-6 card-glass p-4 rounded-xl animate-float">
+              <div className="absolute top-6 left-6 card-glass p-4 rounded-xl animate-float pointer-events-none" style={{ willChange: 'transform' }}>
               <div className="flex items-center gap-2 mb-3">
                 <ShieldCheck size={14} className="text-green-400" />
                 <span className="text-xs text-white">Monitoring Active</span>
@@ -51,7 +51,7 @@ export default function WhyHawkLab() {
             </div>
 
             {/* Card B */}
-            <div className="absolute bottom-6 right-6 card-glass p-4 rounded-xl animate-float-delayed">
+            <div className="absolute bottom-6 right-6 card-glass p-4 rounded-xl animate-float-delayed pointer-events-none" style={{ willChange: 'transform' }}>
               <p className="text-[10px] t-muted">Avg Response</p>
               <p
                 className="text-2xl text-grad-blue mt-1"

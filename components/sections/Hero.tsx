@@ -39,12 +39,12 @@ export default function Hero() {
       {/* ── Background layers ── */}
       <div className="absolute inset-0 bg-hero" />
       <div className="absolute inset-0 bg-dot-grid bg-dot-28" style={{ opacity: 0.4 }} />
-      <div className="absolute top-1/4 right-1/4 w-96 h-96 rounded-full blur-3xl animate-float" style={{ backgroundColor: 'rgba(24,95,165,0.10)' }} />
-      <div className="absolute bottom-1/3 left-[8%] w-64 h-64 rounded-full blur-3xl animate-float-delayed" style={{ backgroundColor: 'rgba(239,159,39,0.07)' }} />
+      <div className="absolute top-1/4 right-1/4 w-96 h-96 rounded-full blur-3xl animate-float pointer-events-none" style={{ backgroundColor: 'rgba(24,95,165,0.10)', willChange: 'transform' }} />
+        <div className="absolute bottom-1/3 left-[8%] w-64 h-64 rounded-full blur-3xl animate-float-delayed pointer-events-none" style={{ backgroundColor: 'rgba(239,159,39,0.07)', willChange: 'transform' }} />
       <div className="absolute top-16 inset-x-0 h-px" style={{ background: 'linear-gradient(to right, transparent, rgba(24,95,165,0.30), transparent)' }} />
 
       {/* ── Floating Dashboard Widget ── */}
-      <div className="absolute right-8 top-36 hidden xl:block animate-float" style={{ zIndex: 20 }}>
+      <div className="absolute right-8 top-36 hidden xl:block animate-float" style={{ zIndex: 20, willChange: 'transform', pointerEvents: 'auto' }}>
         <div className="card-glass w-72 p-5 rounded-2xl">
           <div className="flex items-center gap-2 mb-3">
             <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse-slow" />

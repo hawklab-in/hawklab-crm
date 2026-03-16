@@ -21,7 +21,6 @@ export default function Navbar() {
   const pathname  = usePathname()
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen]         = useState(false)
-  const [mounted, setMounted]   = useState(false)
   const { theme, setTheme }     = useTheme()
 
   // Scroll detection
@@ -30,12 +29,6 @@ export default function Navbar() {
     window.addEventListener('scroll', handler, { passive: true })
     return () => window.removeEventListener('scroll', handler)
   }, [])
-
-  // Mount flag for theme
-  useEffect(() => setMounted(true), [])
-
-  // Close mobile nav on route change
-  useEffect(() => setOpen(false), [pathname])
 
   // Lock body scroll when mobile nav open
   useEffect(() => {
@@ -97,7 +90,7 @@ export default function Navbar() {
           <div className="flex items-center gap-3">
 
             {/* Theme toggle */}
-            {mounted ? (
+            {theme ? (
               <button
                 onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
                 className="w-9 h-9 rounded-xl border border-[var(--border)]
@@ -155,7 +148,7 @@ export default function Navbar() {
       </header>
 
       {/* ── MOBILE MENU OVERLAY ── */}
-      <AnimatePresence>
+      <AnimatePresence initial={false}>
         {open && (
           <motion.div
             initial={{ opacity: 0, y: -8 }}
@@ -191,6 +184,7 @@ export default function Navbar() {
                   >
                     <Link
                       href={link.href}
+                      onClick={() => setOpen(false)}
                       className={cn(
                         'flex items-center justify-between',
                         'px-4 py-3.5 rounded-xl text-base font-body',
@@ -212,6 +206,7 @@ export default function Navbar() {
             <div className="px-4 pb-8 pt-4 border-t border-[var(--border)] space-y-3">
               <Link
                 href="/booking"
+                onClick={() => setOpen(false)}
                 className="btn-amber w-full justify-center py-3.5 text-base"
               >
                 <CalendarCheck size={18} />

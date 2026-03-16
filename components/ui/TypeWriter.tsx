@@ -36,7 +36,8 @@ export default function TypeWriter({ words, speed = 80, pause = 2200 }: Props) {
         }, speed)
         return () => clearTimeout(t)
       } else {
-        setIsPausing(true)
+        const t = setTimeout(() => setIsPausing(true), 0)
+        return () => clearTimeout(t)
       }
     } else {
       // Deleting
@@ -47,8 +48,11 @@ export default function TypeWriter({ words, speed = 80, pause = 2200 }: Props) {
         }, speed / 2)
         return () => clearTimeout(t)
       } else {
-        setIsDeleting(false)
-        setWordIndex(i => i + 1)
+        const t = setTimeout(() => {
+          setIsDeleting(false)
+          setWordIndex(i => i + 1)
+        }, 0)
+        return () => clearTimeout(t)
       }
     }
   }, [charIndex, isDeleting, isPausing, wordIndex, words, speed, pause])

@@ -19,7 +19,7 @@ export default function FloatingActions() {
   return (
     <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
       {/* Scroll to top */}
-      <AnimatePresence>
+      <AnimatePresence initial={false}>
         {showScrollTop && (
           <motion.button
             key="scroll-top"
@@ -68,7 +68,7 @@ export default function FloatingActions() {
         />
 
         {/* Tooltip */}
-        <AnimatePresence>
+        <AnimatePresence initial={false}>
           {showTooltip && (
             <motion.div
               initial={{ opacity: 0, x: 8 }}

@@ -1,93 +1,103 @@
+'use client'
+
 import Link from 'next/link'
-import { Github, Linkedin, MessageCircle } from 'lucide-react'
+import { Github, Linkedin, Twitter, Phone, Mail, MapPin, ChevronRight, MessageCircle } from 'lucide-react'
+import Logo from '@/components/ui/Logo'
 
 const services = [
-  { label: 'Hardware Sales', href: '/services/hardware-sales' },
-  { label: 'Laptop Repair', href: '/services/laptop-repair' },
-  { label: 'IT Support & AMC', href: '/services/it-support-amc' },
-  { label: 'Software Development', href: '/services/software-development' },
-  { label: 'Automation & AI', href: '/services/automation-ai' },
-  { label: 'Cloud & Networking', href: '/services/cloud-networking' },
-  { label: 'CCTV & Intercom', href: '/services/cctv-intercom' },
-  { label: 'Server Setup', href: '/services/server-setup' },
+  { label: 'Hardware Sales',      href: '/services/hardware-sales' },
+  { label: 'Laptop Repair',       href: '/services/laptop-repair' },
+  { label: 'IT Support & AMC',    href: '/services/it-support-amc' },
+  { label: 'Software Development',href: '/services/software-development' },
+  { label: 'Automation & AI',     href: '/services/automation-ai' },
+  { label: 'Cloud & Networking',  href: '/services/cloud-networking' },
+  { label: 'CCTV & Intercom',     href: '/services/cctv-intercom' },
+  { label: 'Server Setup',        href: '/services/server-setup' },
 ]
 
 const company = [
-  { label: 'About', href: '/about' },
-  { label: 'Blog', href: '/blog' },
-  { label: 'Contact', href: '/contact' },
-  { label: 'Book a Service', href: '/booking' },
-  { label: 'Freelancer Network', href: '/about#freelancer' },
-  { label: 'Privacy Policy', href: '/privacy' },
-  { label: 'Terms', href: '/terms' },
+  { label: 'About',               href: '/about' },
+  { label: 'Blog',                href: '/blog' },
+  { label: 'Contact',             href: '/contact' },
+  { label: 'Book a Service',      href: '/booking' },
+  { label: 'Freelancer Network',  href: '/about#freelancer' },
+  { label: 'Privacy Policy',      href: '/privacy' },
+  { label: 'Terms',               href: '/terms' },
+]
+
+const socials = [
+  { icon: Github,   href: 'https://github.com/hawklab-in',            label: 'GitHub' },
+  { icon: Linkedin, href: 'https://linkedin.com/company/hawklab-in',  label: 'LinkedIn' },
+  { icon: Twitter,  href: 'https://twitter.com/hawklab_in',           label: 'Twitter' },
 ]
 
 export default function Footer() {
   return (
-    <footer style={{ background: '#042C53' }} className="text-white">
-      <div className="max-w-7xl mx-auto px-6 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-10">
-          {/* Brand Column */}
-          <div className="space-y-4">
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 bg-white/10 rounded-lg flex items-center justify-center">
-                <svg viewBox="0 0 24 24" fill="none" className="w-5 h-5" aria-hidden="true">
-                  <path d="M12 2L4 7v5l8 5 8-5V7L12 2z" fill="white" opacity="0.9" />
-                  <path d="M4 12l8 5 8-5" stroke="white" strokeWidth="1.5" strokeLinecap="round" />
-                </svg>
-              </div>
-              <span
-                className="text-lg font-semibold text-white"
-                style={{ fontFamily: 'var(--font-syne)', letterSpacing: '-0.03em' }}
-              >
-                HawkLab
-              </span>
-            </div>
-            <p
-              className="text-white/60 text-sm leading-relaxed"
-              style={{ fontFamily: 'var(--font-dm-sans)' }}
-            >
+    <footer style={{ backgroundColor: '#0A0D13' }}>
+      {/* Top accent line */}
+      <div
+        className="h-px w-full"
+        style={{ background: 'linear-gradient(to right, transparent, #185FA5, transparent)' }}
+      />
+
+      <div className="wrap py-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-12">
+
+          {/* ── Col 1: Brand ── */}
+          <div>
+            <Logo variant="white" size={32} />
+            <p className="text-sm mt-5 leading-relaxed" style={{ color: 'var(--text-2)' }}>
               Sharp Tech. Swift Solutions.
-              <br />
+            </p>
+            <p className="text-sm mt-2 leading-relaxed" style={{ color: 'rgba(255,255,255,0.45)' }}>
               Full-service IT solutions for individuals, businesses and enterprises across India.
             </p>
-            <div className="flex items-center gap-3 pt-1">
-              <a
-                href="https://github.com/hawklab-in"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-white/50 hover:text-white transition-colors"
-                aria-label="GitHub"
-              >
-                <Github className="w-5 h-5" />
-              </a>
-              <a
-                href="https://linkedin.com/company/hawklab-in"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-white/50 hover:text-white transition-colors"
-                aria-label="LinkedIn"
-              >
-                <Linkedin className="w-5 h-5" />
-              </a>
+            <div className="flex items-center gap-2 mt-5">
+              {socials.map(({ icon: Icon, href, label }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="flex items-center justify-center w-[34px] h-[34px] rounded-xl transition-colors duration-200"
+                  style={{
+                    border: '1px solid var(--border)',
+                    backgroundColor: 'var(--bg-card)',
+                    color: 'var(--text-2)',
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.borderColor = '#185FA5'
+                    e.currentTarget.style.color = '#ffffff'
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.borderColor = 'var(--border)'
+                    e.currentTarget.style.color = 'var(--text-2)'
+                  }}
+                >
+                  <Icon size={15} />
+                </a>
+              ))}
             </div>
           </div>
 
-          {/* Services Column */}
+          {/* ── Col 2: Services ── */}
           <div>
-            <h3
-              className="text-xs font-medium uppercase tracking-widest mb-4"
-              style={{ color: '#EF9F27' }}
-            >
-              Services
-            </h3>
-            <ul className="space-y-2">
+            <h3 className="t-label mb-5">Services</h3>
+            <ul className="space-y-2.5">
               {services.map(({ label, href }) => (
                 <li key={href}>
                   <Link
                     href={href}
-                    className="text-sm text-white/60 hover:text-white transition-colors"
+                    className="group flex items-center gap-1 text-sm transition-colors duration-200"
+                    style={{ color: 'rgba(255,255,255,0.5)' }}
+                    onMouseEnter={(e) => (e.currentTarget.style.color = '#ffffff')}
+                    onMouseLeave={(e) => (e.currentTarget.style.color = 'rgba(255,255,255,0.5)')}
                   >
+                    <ChevronRight
+                      size={12}
+                      className="opacity-0 group-hover:opacity-100 -translate-x-1 group-hover:translate-x-0 transition-all duration-200"
+                    />
                     {label}
                   </Link>
                 </li>
@@ -95,21 +105,23 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Company Column */}
+          {/* ── Col 3: Company ── */}
           <div>
-            <h3
-              className="text-xs font-medium uppercase tracking-widest mb-4"
-              style={{ color: '#EF9F27' }}
-            >
-              Company
-            </h3>
-            <ul className="space-y-2">
+            <h3 className="t-label mb-5">Company</h3>
+            <ul className="space-y-2.5">
               {company.map(({ label, href }) => (
                 <li key={href}>
                   <Link
                     href={href}
-                    className="text-sm text-white/60 hover:text-white transition-colors"
+                    className="group flex items-center gap-1 text-sm transition-colors duration-200"
+                    style={{ color: 'rgba(255,255,255,0.5)' }}
+                    onMouseEnter={(e) => (e.currentTarget.style.color = '#ffffff')}
+                    onMouseLeave={(e) => (e.currentTarget.style.color = 'rgba(255,255,255,0.5)')}
                   >
+                    <ChevronRight
+                      size={12}
+                      className="opacity-0 group-hover:opacity-100 -translate-x-1 group-hover:translate-x-0 transition-all duration-200"
+                    />
                     {label}
                   </Link>
                 </li>
@@ -117,60 +129,59 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Contact Column */}
+          {/* ── Col 4: Contact ── */}
           <div>
-            <h3
-              className="text-xs font-medium uppercase tracking-widest mb-4"
-              style={{ color: '#EF9F27' }}
-            >
-              Get In Touch
-            </h3>
+            <h3 className="t-label mb-5">Contact</h3>
             <ul className="space-y-3">
               <li>
                 <a
-                  href="tel:+919XXXXXXXXX"
-                  className="text-sm text-white/60 hover:text-white transition-colors"
+                  href="tel:+919000000000"
+                  className="flex items-center gap-3 text-sm transition-colors duration-200"
+                  style={{ color: 'rgba(255,255,255,0.6)' }}
+                  onMouseEnter={(e) => (e.currentTarget.style.color = '#ffffff')}
+                  onMouseLeave={(e) => (e.currentTarget.style.color = 'rgba(255,255,255,0.6)')}
                 >
-                  📞 +91 9X XXXX XXXX
+                  <Phone size={14} style={{ color: '#185FA5' }} />
+                  +91 90000 00000
                 </a>
               </li>
               <li>
                 <a
                   href="mailto:support@hawklab.in"
-                  className="text-sm text-white/60 hover:text-white transition-colors"
+                  className="flex items-center gap-3 text-sm transition-colors duration-200"
+                  style={{ color: 'rgba(255,255,255,0.6)' }}
+                  onMouseEnter={(e) => (e.currentTarget.style.color = '#ffffff')}
+                  onMouseLeave={(e) => (e.currentTarget.style.color = 'rgba(255,255,255,0.6)')}
                 >
-                  ✉️ support@hawklab.in
+                  <Mail size={14} style={{ color: '#185FA5' }} />
+                  support@hawklab.in
                 </a>
               </li>
-              <li>
-                <a
-                  href="https://wa.me/919XXXXXXXXX?text=Hi%20HawkLab%2C%20I%20need%20IT%20support."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm font-medium px-4 py-2 rounded-full transition-colors"
-                  style={{ background: '#25D366', color: 'white' }}
-                >
-                  <MessageCircle className="w-4 h-4" />
-                  Chat on WhatsApp
-                </a>
-              </li>
-              <li className="text-sm text-white/60">
-                📍 Coimbatore, Tamil Nadu
+              <li className="flex items-center gap-3 text-sm" style={{ color: 'rgba(255,255,255,0.6)' }}>
+                <MapPin size={14} style={{ color: '#EF9F27' }} />
+                Coimbatore, Tamil Nadu
               </li>
             </ul>
+            <a
+              href="https://wa.me/919000000000?text=Hi+HawkLab%2C+I+need+IT+support."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 w-full flex items-center justify-center gap-2 rounded-xl py-3 text-sm font-medium text-white transition-opacity hover:opacity-90"
+              style={{ backgroundColor: '#16a34a' }}
+            >
+              <MessageCircle size={16} />
+              Chat on WhatsApp
+            </a>
           </div>
         </div>
       </div>
 
       {/* Bottom bar */}
-      <div className="border-t border-white/10">
-        <div className="max-w-7xl mx-auto px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2">
-          <p className="text-white/50 text-sm">
-            © 2026 HawkLab. All rights reserved.
-          </p>
-          <p className="text-white/50 text-sm">
-            Made with ♥ in Coimbatore
-          </p>
+      <div className="border-t" style={{ borderColor: 'var(--border)' }}>
+        <div className="wrap flex flex-col sm:flex-row items-center justify-between gap-2 py-5 text-xs" style={{ color: 'var(--text-3)' }}>
+          <span>© 2026 HawkLab · All rights reserved.</span>
+          <span>hawklab.in</span>
+          <span>Built in Coimbatore 🇮🇳</span>
         </div>
       </div>
     </footer>

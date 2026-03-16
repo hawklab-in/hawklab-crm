@@ -1,19 +1,25 @@
 import type { Metadata } from "next";
 import { Syne, DM_Sans } from "next/font/google";
 import { ThemeProvider } from "next-themes";
+import { Toaster } from "@/components/ui/sonner";
+import ScrollProgress from "@/components/ui/ScrollProgress";
+import FloatingActions from "@/components/layout/FloatingActions";
+import PageTransition from "@/components/layout/PageTransition";
 import "./globals.css";
 
 const syne = Syne({
-  variable: "--font-syne",
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
-});
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-syne',
+  display: 'swap',
+})
 
 const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
-  subsets: ["latin"],
-  weight: ["300", "400", "500"],
-});
+  subsets: ['latin'],
+  weight: ['300', '400', '500'],
+  variable: '--font-dm-sans',
+  display: 'swap',
+})
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://hawklab.in"),
@@ -82,10 +88,49 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
         />
+        {/* ✅ FIXED: Theme initialization script - prevents FOUC on page load/refresh */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                try {
+                  const theme = localStorage.getItem('hawklab-theme') || 'dark';
+                  document.documentElement.className = theme;
+                } catch (e) {
+                  document.documentElement.className = 'dark';
+                }
+              })();
+            `,
+          }}
+        />
       </head>
-      <body className="antialiased" style={{ fontFamily: "var(--font-dm-sans, system-ui)" }}>
-        <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
-          {children}
+      <body
+        className="antialiased overflow-x-hidden"
+        style={{ fontFamily: "var(--font-dm-sans, system-ui)" }}
+      >
+        {/* ✅ FIXED: overflow-x-hidden prevents horizontal scroll on mobile 375px */}
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="dark"
+          enableSystem={false}
+          disableTransitionOnChange={false}
+          storageKey="hawklab-theme"
+        >
+          <ScrollProgress />
+          <PageTransition>
+            {children}
+          </PageTransition>
+          <FloatingActions />
+          <Toaster
+            position="bottom-right"
+            toastOptions={{
+              style: {
+                background: 'var(--bg-card)',
+                border: '1px solid var(--border)',
+                color: '#ffffff',
+              },
+            }}
+          />
         </ThemeProvider>
       </body>
     </html>

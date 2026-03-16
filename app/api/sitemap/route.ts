@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server'
+import { SITE_URL } from '@/lib/config'
+import { createSupabaseServerClient } from '@/lib/supabase-server'
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://hawklab.in'
+const BASE_URL = SITE_URL
 
 const SERVICE_SLUGS = [
   'hardware-sales',
@@ -16,6 +18,18 @@ const SERVICE_SLUGS = [
 const STATIC_PAGES = ['', 'services', 'products', 'booking', 'contact', 'about', 'blog']
 
 export async function GET() {
+  let blogSlugs: string[] = []
+  try {
+    const supabase = await createSupabaseServerClient()
+    const { data } = await supabase
+      .from('blogs')
+      .select('slug')
+      .eq('published', true)
+    blogSlugs = (data ?? []).map((b: { slug: string }) => b.slug).filter(Boolean)
+  } catch {
+    // fall through with empty blog slugs
+  }
+
   const urls = [
     ...STATIC_PAGES.map((page) => ({
       loc: `${BASE_URL}/${page}`,
@@ -26,6 +40,11 @@ export async function GET() {
       loc: `${BASE_URL}/services/${slug}`,
       changefreq: 'monthly',
       priority: '0.7',
+    })),
+    ...blogSlugs.map((slug) => ({
+      loc: `${BASE_URL}/blog/${slug}`,
+      changefreq: 'weekly',
+      priority: '0.6',
     })),
   ]
 

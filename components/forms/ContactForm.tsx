@@ -2,8 +2,7 @@
 
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useState } from 'react'
-import { CheckCircle2 } from 'lucide-react'
+import { toast } from 'sonner'
 import { contactSchema, type ContactFormData } from '@/lib/validations'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -24,9 +23,6 @@ const SERVICE_OPTIONS = [
 ]
 
 export default function ContactForm() {
-  const [isSubmitted, setIsSubmitted] = useState(false)
-  const [submitError, setSubmitError] = useState<string | null>(null)
-
   const {
     register,
     handleSubmit,
@@ -37,7 +33,6 @@ export default function ContactForm() {
   })
 
   async function onSubmit(data: ContactFormData) {
-    setSubmitError(null)
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
@@ -46,40 +41,11 @@ export default function ContactForm() {
       })
       const json = await res.json()
       if (!res.ok) throw new Error(json.error ?? 'Submission failed')
-      setIsSubmitted(true)
+      toast.success('Message sent! We\'ll get back to you within 24 hours.')
       reset()
     } catch (err) {
-      setSubmitError(err instanceof Error ? err.message : 'Something went wrong')
+      toast.error(err instanceof Error ? err.message : 'Something went wrong')
     }
-  }
-
-  if (isSubmitted) {
-    return (
-      <div className="text-center py-10">
-        <div
-          className="w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4"
-          style={{ background: '#E6F1FB' }}
-        >
-          <CheckCircle2 className="w-7 h-7" style={{ color: '#185FA5' }} />
-        </div>
-        <h3
-          className="text-xl font-semibold text-[#042C53] mb-2"
-          style={{ fontFamily: 'var(--font-syne)' }}
-        >
-          Message sent!
-        </h3>
-        <p className="text-[#888780] text-sm" style={{ fontFamily: 'var(--font-dm-sans)' }}>
-          We&apos;ll get back to you within 24 hours.
-        </p>
-        <Button
-          variant="outline"
-          className="mt-6 rounded-full"
-          onClick={() => setIsSubmitted(false)}
-        >
-          Send another message
-        </Button>
-      </div>
-    )
   }
 
   return (
@@ -146,10 +112,6 @@ export default function ContactForm() {
         />
         {errors.message && <p className="text-red-500 text-xs">{errors.message.message}</p>}
       </div>
-
-      {submitError && (
-        <p className="text-red-500 text-sm">{submitError}</p>
-      )}
 
       <Button
         type="submit"

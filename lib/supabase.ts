@@ -1,14 +1,13 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
+// ✅ FIXED: Use lib/config.ts instead of raw process.env access
+import { SUPABASE_URL, SUPABASE_ANON_KEY, getServiceRoleKey } from '@/lib/config'
 
 // Lazy browser client — not instantiated at module load (avoids build-time env errors)
 let _client: SupabaseClient | null = null
 
 export function getSupabaseClient(): SupabaseClient {
   if (!_client) {
-    _client = createClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-    )
+    _client = createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
   }
   return _client
 }
@@ -16,8 +15,8 @@ export function getSupabaseClient(): SupabaseClient {
 // Admin client using service role key — server-side only, never expose to client
 export function createSupabaseAdminClient(): SupabaseClient {
   return createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY!,
+    SUPABASE_URL,
+    getServiceRoleKey(),
     { auth: { autoRefreshToken: false, persistSession: false } }
   )
 }

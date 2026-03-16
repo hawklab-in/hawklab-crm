@@ -1,11 +1,13 @@
 import { Resend } from 'resend'
+// ✅ FIXED: Use lib/config.ts instead of raw process.env access
+import { WHATSAPP_NUMBER, getResendApiKey, getAdminEmail } from '@/lib/config'
 
 // Lazy initialization to avoid module-level errors during build
 let _resend: Resend | null = null
 
-function getResend(): Resend {
+export function getResend(): Resend {
   if (!_resend) {
-    _resend = new Resend(process.env.RESEND_API_KEY)
+    _resend = new Resend(getResendApiKey())
   }
   return _resend
 }
@@ -23,7 +25,7 @@ export async function sendBookingConfirmation({
   ticket_no,
   service_type,
 }: BookingConfirmationParams) {
-  const whatsappLink = `https://wa.me/${process.env.WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hi HawkLab, my ticket is ${ticket_no}`)}`
+  const whatsappLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hi HawkLab, my ticket is ${ticket_no}`)}`
 
   const customerHtml = `
     <!DOCTYPE html>
@@ -63,7 +65,7 @@ export async function sendBookingConfirmation({
     }),
     getResend().emails.send({
       from: 'HawkLab Bookings <bookings@hawklab.in>',
-      to: process.env.ADMIN_EMAIL!,
+      to: getAdminEmail(),
       subject: `New booking — ${ticket_no} | ${service_type}`,
       html: `<p><strong>Ticket:</strong> ${ticket_no}</p><p><strong>Customer:</strong> ${name}</p><p><strong>Email:</strong> ${to}</p><p><strong>Service:</strong> ${service_type}</p>`,
     }),
@@ -87,7 +89,7 @@ export async function sendContactAlert({
 }: ContactAlertParams) {
   await getResend().emails.send({
     from: 'HawkLab Contact <contact@hawklab.in>',
-    to: process.env.ADMIN_EMAIL!,
+    to: getAdminEmail(),
     subject: `New HawkLab enquiry from ${name}`,
     html: `
       <!DOCTYPE html>

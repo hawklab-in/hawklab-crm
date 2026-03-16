@@ -1,54 +1,80 @@
+'use client'
+
 import Link from 'next/link'
-import { CalendarCheck, MessageCircle } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { CalendarCheck, MessageCircle, Check } from 'lucide-react'
+import MagneticButton from '@/components/ui/MagneticButton'
+
+const trust = [
+  'No commitment required',
+  'Free diagnosis on most repairs',
+  '2 hour response guarantee',
+]
 
 export default function CTABanner() {
   return (
     <section
-      className="py-20 px-6 text-center"
-      style={{ background: '#042C53' }}
+      className="py-32 relative overflow-hidden bg-noise"
+      style={{ backgroundColor: '#042C53' }}
     >
-      <div className="max-w-2xl mx-auto">
+      {/* Dot grid */}
+      <div className="absolute inset-0 bg-dot-grid bg-dot-28" style={{ opacity: 0.25 }} />
+      {/* Top glow line */}
+      <div className="absolute top-0 inset-x-0 h-px" style={{ background: 'linear-gradient(to right, transparent, rgba(24,95,165,0.5), transparent)' }} />
+      {/* Bottom glow line */}
+      <div className="absolute bottom-0 inset-x-0 h-px" style={{ background: 'linear-gradient(to right, transparent, rgba(239,159,39,0.3), transparent)' }} />
+      {/* Center glow blob */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] rounded-full blur-3xl" style={{ backgroundColor: 'rgba(24,95,165,0.12)' }} />
+
+      <div className="wrap relative z-10 text-center">
+        <span className="badge-blue mb-6 inline-flex mx-auto">🚀 Ready when you are</span>
+
         <h2
-          className="text-3xl md:text-4xl font-bold text-white mb-4 heading-display"
-          style={{ fontFamily: 'var(--font-syne)' }}
+          className="h-section text-5xl md:text-6xl text-white"
+          style={{ fontFamily: 'var(--font-syne)', fontWeight: 700 }}
         >
-          Ready to fix it? Let&apos;s talk.
+          Ready to get started?
         </h2>
         <p
-          className="text-white/60 text-base mb-10"
-          style={{ fontFamily: 'var(--font-dm-sans)' }}
+          className="text-grad-amber text-4xl md:text-5xl mt-1"
+          style={{ fontFamily: 'var(--font-syne)', fontWeight: 700 }}
         >
-          Book a service online or reach us instantly on WhatsApp.
+          Let&apos;s fix it today.
         </p>
 
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <p className="t-muted max-w-lg mx-auto mt-4">
+          Book online or reach us directly. We respond within 2 hours.
+        </p>
+
+        <div className="mt-10 flex justify-center gap-4 flex-wrap">
           <Link href="/booking">
-            <Button
-              size="lg"
-              className="rounded-full px-8 font-medium text-base transition-transform hover:scale-[1.03]"
-              style={{ background: '#EF9F27', color: '#042C53', fontFamily: 'var(--font-dm-sans)' }}
-            >
-              <CalendarCheck className="w-5 h-5 mr-2" />
+            <MagneticButton className="btn-amber btn-lg">
+              <CalendarCheck size={18} />
               Book a Service
-            </Button>
+            </MagneticButton>
           </Link>
           <a
-            href="https://wa.me/919XXXXXXXXX?text=Hi%20HawkLab%2C%20I%20need%20IT%20support."
+            href="https://wa.me/919000000000?text=Hi+HawkLab%2C+I+need+IT+support."
             target="_blank"
             rel="noopener noreferrer"
           >
-            <Button
-              size="lg"
-              className="rounded-full px-8 font-medium text-base bg-white text-[#042C53] hover:bg-white/90 transition-transform hover:scale-[1.03]"
-              style={{ fontFamily: 'var(--font-dm-sans)' }}
-            >
-              <MessageCircle className="w-5 h-5 mr-2 text-[#25D366]" />
+            <MagneticButton className="btn-dark btn-lg">
+              <MessageCircle size={18} />
               Chat on WhatsApp
-            </Button>
+            </MagneticButton>
           </a>
+        </div>
+
+        <div className="mt-10 flex justify-center gap-8 flex-wrap">
+          {trust.map((t) => (
+            <span key={t} className="text-xs flex items-center gap-1.5" style={{ color: 'rgba(255,255,255,0.4)' }}>
+              <Check size={12} style={{ color: 'rgba(74,222,128,0.6)' }} />
+              {t}
+            </span>
+          ))}
         </div>
       </div>
     </section>
   )
 }
+
+

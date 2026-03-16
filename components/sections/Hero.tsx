@@ -2,125 +2,181 @@
 
 import Link from 'next/link'
 import { motion } from 'framer-motion'
-import { CalendarCheck, ArrowRight } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import { CalendarCheck, Play, ChevronRight } from 'lucide-react'
+import TypeWriter from '@/components/ui/TypeWriter'
+import MagneticButton from '@/components/ui/MagneticButton'
+import AnimatedCounter from '@/components/ui/AnimatedCounter'
+import ServiceIcon from '@/components/ui/ServiceIcon'
 
-const trustBadges = [
-  '⚡ Same-Day Support',
-  '🔧 100+ Devices Fixed',
-  '🛡️ Business Trusted',
-  '📍 Coimbatore + Remote',
+const fw: React.CSSProperties = { fontFamily: 'var(--font-syne)', fontWeight: 700 }
+
+const techLabels = [
+  'Windows', 'Linux', 'AWS', 'Azure', 'Cisco', 'HP',
+  'Dell', 'VMware', 'Hikvision', 'Tally', 'Google Workspace', 'Microsoft 365',
 ]
+
+const metrics = [
+  { target: 100, suffix: '+', label: 'Devices Repaired' },
+  { target: 5,   suffix: '+', label: 'Years Experience' },
+  { target: 50,  suffix: '+', label: 'Happy Clients' },
+]
+
+const tickets = [
+  { slug: 'laptop-repair',  desc: 'Laptop repair — Coimbatore',   badge: <span className="badge-amber text-[10px]">In Progress</span> },
+  { slug: 'cloud-networking', desc: 'Network setup — Client Office', badge: <span className="badge-green text-[10px]">Resolved</span> },
+  { slug: 'cctv-intercom',  desc: 'CCTV install — 4 cameras',     badge: <span className="badge-blue text-[10px]">Scheduled</span> },
+]
+
+const fade = (delay: number) => ({
+  initial: { opacity: 0, y: 20 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.6, delay },
+})
 
 export default function Hero() {
   return (
-    <section
-      className="relative min-h-screen flex items-center justify-center overflow-hidden"
-      style={{ background: '#042C53' }}
-    >
-      {/* Dot-grid background */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          backgroundImage: 'radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px)',
-          backgroundSize: '32px 32px',
-        }}
-      />
-      {/* Radial gradient overlay */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background: 'radial-gradient(ellipse 70% 60% at 50% 40%, rgba(24,95,165,0.35) 0%, transparent 70%)',
-        }}
-      />
+    <section className="relative overflow-hidden" style={{ minHeight: '100svh' }}>
+      {/* ── Background layers ── */}
+      <div className="absolute inset-0 bg-hero" />
+      <div className="absolute inset-0 bg-dot-grid bg-dot-28" style={{ opacity: 0.4 }} />
+      <div className="absolute top-1/4 right-1/4 w-96 h-96 rounded-full blur-3xl animate-float" style={{ backgroundColor: 'rgba(24,95,165,0.10)' }} />
+      <div className="absolute bottom-1/3 left-[8%] w-64 h-64 rounded-full blur-3xl animate-float-delayed" style={{ backgroundColor: 'rgba(239,159,39,0.07)' }} />
+      <div className="absolute top-16 inset-x-0 h-px" style={{ background: 'linear-gradient(to right, transparent, rgba(24,95,165,0.30), transparent)' }} />
 
-      <div className="relative z-10 max-w-4xl mx-auto px-6 py-32 md:py-48 text-center">
-        {/* Pill badge */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-        >
+      {/* ── Floating Dashboard Widget ── */}
+      <div className="absolute right-8 top-36 hidden xl:block animate-float" style={{ zIndex: 20 }}>
+        <div className="card-glass w-72 p-5 rounded-2xl">
+          <div className="flex items-center gap-2 mb-3">
+            <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse-slow" />
+            <span className="text-xs" style={{ color: 'var(--text-2)' }}>Live Dashboard</span>
+          </div>
+          {tickets.map(({ slug, desc, badge }, i) => (
+            <div
+              key={slug}
+              className="flex items-center gap-3 py-2"
+              style={{ borderBottom: i < tickets.length - 1 ? '1px solid var(--border)' : 'none' }}
+            >
+              <div className="icon-sm icon-blue">
+                <ServiceIcon slug={slug} iconSize={14} />
+              </div>
+              <span className="flex-1 text-xs text-white">{desc}</span>
+              {badge}
+            </div>
+          ))}
+          <p className="text-xs mt-3" style={{ color: 'var(--text-3)' }}>3 open tickets · 12 today</p>
+        </div>
+      </div>
+
+      {/* ── Main content ── */}
+      <div className="wrap relative z-10 pt-40 pb-24 flex flex-col items-center text-center">
+
+        {/* 1. Announcement pill */}
+        <motion.div {...fade(0)}>
           <span
-            className="inline-block px-4 py-1.5 rounded-full text-sm font-medium mb-8"
-            style={{ background: '#EF9F27', color: '#042C53', fontFamily: 'var(--font-dm-sans)' }}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs mb-8"
+            style={{
+              border: '1px solid rgba(24,95,165,0.3)',
+              backgroundColor: 'rgba(24,95,165,0.1)',
+              backdropFilter: 'blur(8px)',
+              color: '#93C5FD',
+            }}
           >
-            🦅 Coimbatore&apos;s IT Experts
+            <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse-slow" />
+            Available for projects · Coimbatore, TN
+            <ChevronRight size={12} />
           </span>
         </motion.div>
 
-        {/* H1 */}
+        {/* 2. H1 */}
         <motion.h1
-          className="text-5xl md:text-7xl font-bold text-white mb-6 heading-display"
-          style={{ fontFamily: 'var(--font-syne)' }}
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.15 }}
+          className="h-hero text-6xl md:text-8xl mt-2"
+          style={{ letterSpacing: '-0.04em' }}
+          {...fade(0.1)}
         >
-          Sharp Tech.
-          <br />
-          <span style={{ color: '#85B7EB' }}>Swift Solutions.</span>
+          <span className="text-white block">Sharp Tech.</span>
+          <span className="text-grad-amber block mt-1">Swift Solutions.</span>
         </motion.h1>
 
-        {/* Subheadline */}
-        <motion.p
-          className="text-lg md:text-xl text-white/70 mb-10 max-w-2xl mx-auto"
-          style={{ fontFamily: 'var(--font-dm-sans)', lineHeight: 1.7 }}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-        >
-          Hardware. Software. Repairs. Automation. CCTV. All under one roof.
+        {/* 3. Typewriter line */}
+        <motion.p className="t-muted text-xl mt-6 max-w-2xl" {...fade(0.2)}>
+          We handle{' '}
+          <TypeWriter
+            words={['Laptop Repairs', 'Server Setup', 'IT Support', 'CCTV Installation', 'Software Dev', 'Automation & AI']}
+          />{' '}
+          — fast.
         </motion.p>
 
-        {/* CTA buttons */}
-        <motion.div
-          className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.45 }}
-        >
+        {/* 4. CTAs */}
+        <motion.div className="flex gap-4 justify-center flex-wrap mt-10" {...fade(0.3)}>
           <Link href="/booking">
-            <Button
-              size="lg"
-              className="rounded-full px-8 font-medium text-base transition-transform hover:scale-[1.03]"
-              style={{ background: '#EF9F27', color: '#042C53', fontFamily: 'var(--font-dm-sans)' }}
-            >
-              <CalendarCheck className="w-5 h-5 mr-2" />
+            <MagneticButton className="btn-amber btn-lg">
+              <CalendarCheck size={18} />
               Book a Service
-            </Button>
+            </MagneticButton>
           </Link>
           <Link href="/services">
-            <Button
-              size="lg"
-              variant="outline"
-              className="rounded-full px-8 font-medium text-base border-white/40 text-white hover:bg-white/10 hover:text-white"
-              style={{ fontFamily: 'var(--font-dm-sans)' }}
-            >
+            <MagneticButton className="btn-ghost btn-lg">
+              <Play size={18} />
               View Services
-              <ArrowRight className="w-5 h-5 ml-2" />
-            </Button>
+            </MagneticButton>
           </Link>
         </motion.div>
 
-        {/* Trust badges */}
-        <motion.div
-          className="flex flex-wrap justify-center gap-3"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.6 }}
-        >
-          {trustBadges.map((badge) => (
-            <span
-              key={badge}
-              className="px-4 py-1.5 rounded-full text-sm text-white/70"
-              style={{ background: 'rgba(255,255,255,0.08)', fontFamily: 'var(--font-dm-sans)' }}
-            >
-              {badge}
-            </span>
+        {/* 5. Trust metrics */}
+        <motion.div className="flex justify-center gap-10 mt-14 flex-wrap" {...fade(0.4)}>
+          {metrics.map(({ target, suffix, label }, i) => (
+            <div key={label} className="flex items-center gap-10">
+              <div className="flex flex-col items-center gap-1">
+                <span className="h-section text-3xl text-white" style={fw}>
+                  <AnimatedCounter target={target} suffix={suffix} />
+                </span>
+                <span className="t-muted text-xs">{label}</span>
+              </div>
+              {i < metrics.length - 1 && (
+                <div className="hidden md:block h-10 w-px" style={{ backgroundColor: 'var(--border)' }} />
+              )}
+            </div>
           ))}
+          <div className="flex items-center gap-10">
+            <div className="hidden md:block h-10 w-px" style={{ backgroundColor: 'var(--border)' }} />
+            <div className="flex flex-col items-center gap-1">
+              <span className="text-grad-blue text-3xl" style={{ ...fw, fontFamily: 'var(--font-syne)' }}>24/7</span>
+              <span className="t-muted text-xs">Support</span>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* 6. Tech marquee */}
+        <motion.div className="mt-16 w-full" {...fade(0.6)}>
+          <p className="text-xs uppercase tracking-widest mb-6" style={{ color: 'var(--text-3)' }}>
+            Trusted tools &amp; technologies
+          </p>
+          <div className="relative overflow-hidden">
+            <div
+              className="flex gap-3"
+              style={{ animation: 'marqueeScroll 30s linear infinite', width: 'max-content' }}
+            >
+              {[...techLabels, ...techLabels].map((label, i) => (
+                <span
+                  key={i}
+                  className="card flex items-center gap-2 px-4 py-2 rounded-xl text-xs flex-shrink-0"
+                  style={{ color: 'var(--text-2)' }}
+                >
+                  {label}
+                </span>
+              ))}
+            </div>
+          </div>
         </motion.div>
       </div>
+
+      {/* Marquee keyframe — injected once */}
+      <style>{`
+        @keyframes marqueeScroll {
+          0%   { transform: translateX(0); }
+          100% { transform: translateX(-50%); }
+        }
+      `}</style>
     </section>
   )
 }

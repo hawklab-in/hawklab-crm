@@ -1,83 +1,73 @@
-import { ArrowRight } from 'lucide-react'
+'use client'
+
+import { ClipboardList, Search, CheckCircle2 } from 'lucide-react'
+import { motion } from 'framer-motion'
+import SectionHeader from '@/components/ui/SectionHeader'
 
 const steps = [
-  {
-    number: '1',
-    title: 'Book Online',
-    desc: 'Fill out our simple booking form in under 2 minutes. Choose your service and describe the issue.',
-  },
-  {
-    number: '2',
-    title: 'We Diagnose',
-    desc: 'Our expert assesses your issue remotely or visits on-site — whichever works best for you.',
-  },
-  {
-    number: '3',
-    title: 'Problem Solved',
-    desc: 'Fixed, tested, and delivered with a full report. We keep you informed every step of the way.',
-  },
+  { icon: ClipboardList, number: '01', title: 'Book Online',    desc: 'Fill our 2-min form. Choose your service and describe the issue.',                       badge: '~2 minutes' },
+  { icon: Search,        number: '02', title: 'We Diagnose',    desc: 'Our expert assesses remotely or visits on-site at your location.',                        badge: 'Same day'   },
+  { icon: CheckCircle2,  number: '03', title: 'Problem Solved', desc: 'Fixed, tested, and documented. We follow up to make sure it works.',                      badge: 'Confirmed'  },
 ]
 
 export default function HowItWorks() {
   return (
-    <section className="py-24 px-6 bg-white">
-      <div className="max-w-5xl mx-auto">
-        <div className="text-center mb-14">
-          <p
-            className="text-xs font-medium uppercase tracking-widest mb-3"
-            style={{ color: '#185FA5', fontFamily: 'var(--font-dm-sans)' }}
-          >
-            How It Works
-          </p>
-          <h2
-            className="text-3xl md:text-4xl font-semibold text-[#042C53] heading-section"
-            style={{ fontFamily: 'var(--font-syne)' }}
-          >
-            Three simple steps
-          </h2>
-        </div>
+    <section className="section-pad bg-alt">
+      <div className="wrap">
+        <SectionHeader
+          label="THE PROCESS"
+          title="Simple. Fast."
+          gradientWord="Reliable."
+          subtitle="Three steps from problem to solved."
+          align="center"
+        />
 
-        <div className="flex flex-col md:flex-row items-start justify-center gap-0">
-          {steps.map((step, i) => (
-            <div key={step.number} className="flex md:flex-col items-start md:items-center flex-1">
-              <div className="flex md:flex-col items-center gap-4 md:gap-0 w-full">
-                {/* Number circle */}
-                <div
-                  className="w-12 h-12 rounded-full flex items-center justify-center shrink-0 text-lg font-bold"
-                  style={{
-                    background: '#E6F1FB',
-                    color: '#185FA5',
-                    fontFamily: 'var(--font-syne)',
-                  }}
-                >
-                  {step.number}
-                </div>
+        <div className="md:grid md:grid-cols-3 gap-6 mt-16 relative">
+          {/* Connector line (desktop) */}
+          <div
+            className="hidden md:block absolute top-[48px] left-[16.6%] right-[16.6%] h-px"
+            style={{ borderTop: '1px dashed rgba(24,95,165,0.30)', zIndex: 0 }}
+          />
 
-                {/* Arrow between steps (desktop) */}
-                {i < steps.length - 1 && (
-                  <div className="hidden md:flex flex-1 items-center justify-center mt-[-24px] mb-4 w-full px-4">
-                    <div className="flex-1 h-px" style={{ background: '#E6F1FB' }} />
-                    <ArrowRight className="w-4 h-4 mx-1" style={{ color: '#185FA5' }} />
-                    <div className="w-4 h-px" style={{ background: '#E6F1FB' }} />
+          {steps.map(({ icon: Icon, number, title, desc, badge }, i) => (
+            <motion.div
+              key={number}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: i * 0.15 }}
+              className="card p-8 text-center relative z-10 mb-4 md:mb-0"
+            >
+              {/* Step number with dashed ring */}
+              <div className="flex items-center justify-center mb-2">
+                <div className="p-2 rounded-full" style={{ border: '2px dashed rgba(24,95,165,0.15)' }}>
+                  <div
+                    className="w-[60px] h-[60px] rounded-full flex items-center justify-center mx-auto"
+                    style={{ border: '2px solid rgba(24,95,165,0.30)', backgroundColor: 'var(--hawk-faint)' }}
+                  >
+                    <span
+                      className="text-grad-blue text-2xl"
+                      style={{ fontFamily: 'var(--font-syne)', fontWeight: 800 }}
+                    >
+                      {number}
+                    </span>
                   </div>
-                )}
-
-                <div className="md:text-center px-2 md:px-4 pb-8 md:pb-0 md:mt-4">
-                  <h3
-                    className="font-semibold text-[#042C53] text-base mb-2"
-                    style={{ fontFamily: 'var(--font-syne)' }}
-                  >
-                    {step.title}
-                  </h3>
-                  <p
-                    className="text-[#888780] text-sm leading-relaxed"
-                    style={{ fontFamily: 'var(--font-dm-sans)' }}
-                  >
-                    {step.desc}
-                  </p>
                 </div>
               </div>
-            </div>
+
+              <div className="icon-lg icon-blue mx-auto mt-6">
+                <Icon size={28} />
+              </div>
+
+              <h3
+                className="text-white text-xl mt-5"
+                style={{ fontFamily: 'var(--font-syne)', fontWeight: 600 }}
+              >
+                {title}
+              </h3>
+              <p className="t-muted text-sm mt-2 leading-relaxed">{desc}</p>
+              <span className="badge-blue mt-4 mx-auto w-fit inline-flex">{badge}</span>
+            </motion.div>
           ))}
         </div>
       </div>

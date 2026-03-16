@@ -59,7 +59,7 @@ export default function ContactPage() {
       <Navbar />
       <main>
         {/* Mini hero */}
-        <section className="pt-32 pb-16 bg-hero bg-dot-grid relative overflow-hidden">
+        <section className="page-hero-pad bg-hero bg-dot-grid relative overflow-hidden">
           <div className="wrap relative z-10 text-center">
             <span className="badge-blue mb-4 inline-block">Get in touch</span>
             <h1 className="h-section font-display mb-4">
@@ -84,16 +84,16 @@ export default function ContactPage() {
                   title="Multiple ways to connect"
                   align="left"
                 />
-                <div className="mt-8 space-y-4">
+                <div className="mt-8 space-y-5">
                   {CONTACT_CARDS.map(({ icon: Icon, label, value, sub, href, iconClass }) => {
                     const inner = (
-                      <div className="card card-hover p-4 flex items-start gap-4">
+                      <div className="card card-hover p-5 flex items-start gap-4">
                         <div className="icon-md shrink-0 mt-0.5">
                           <Icon className={`w-5 h-5 ${iconClass}`} />
                         </div>
                         <div>
                           <p className="text-xs t-label mb-0.5">{label}</p>
-                          <p className="text-sm font-medium text-[var(--fg)]">{value}</p>
+                          <p className="text-sm font-medium text-[var(--text)]">{value}</p>
                           <p className="text-xs t-muted mt-0.5">{sub}</p>
                         </div>
                       </div>

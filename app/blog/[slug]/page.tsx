@@ -222,7 +222,7 @@ export default async function BlogPostPage({
       <Navbar />
       <main>
         {/* Hero */}
-        <section className="pt-32 pb-12 bg-hero bg-dot-grid relative overflow-hidden">
+        <section className="page-hero-pad bg-hero bg-dot-grid relative overflow-hidden">
           <div className="wrap relative z-10 max-w-3xl mx-auto">
             <Link href="/blog" className="inline-flex items-center gap-1 text-sm t-muted hover:text-[var(--hawk-blue)] transition-colors mb-6">
               <ChevronLeft className="w-4 h-4" /> Blog

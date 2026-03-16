@@ -1,12 +1,18 @@
 'use client'
 
 import { useTheme } from 'next-themes'
+import { useSyncExternalStore } from 'react'
 import { Sun, Moon } from 'lucide-react'
 
 export function ThemeToggle() {
   const { theme, setTheme } = useTheme()
+  const isClient = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  )
 
-  if (!theme) {
+  if (!isClient || !theme) {
     // Render same-size placeholder to avoid layout shift
     return (
       <div

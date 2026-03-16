@@ -54,7 +54,7 @@ export default function BlogPage() {
       <Navbar />
       <main>
         {/* Mini hero */}
-        <section className="pt-32 pb-16 bg-hero bg-dot-grid relative overflow-hidden">
+        <section className="page-hero-pad bg-hero bg-dot-grid relative overflow-hidden">
           <div className="wrap relative z-10 text-center">
             <span className="badge-blue mb-4 inline-block">Knowledge base</span>
             <h1 className="h-section font-display mb-4">

@@ -90,12 +90,12 @@ export default function ContactForm() {
           <select
             id="service_interest"
             {...register('service_interest')}
-            className="w-full h-9 px-3 rounded-md border border-gray-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-[#185FA5]/20"
+            className="w-full h-9 px-3 rounded-md border border-[var(--border)] bg-[var(--bg-input)] text-[var(--text)] text-sm focus:outline-none focus:ring-2 focus:ring-[var(--hawk-blue)]/30"
             style={{ fontFamily: 'var(--font-dm-sans)' }}
           >
-            <option value="">Select a service</option>
+            <option value="" style={{ backgroundColor: 'var(--bg-card)', color: 'var(--text-3)' }}>Select a service</option>
             {SERVICE_OPTIONS.map((s) => (
-              <option key={s} value={s}>{s}</option>
+              <option key={s} value={s} style={{ backgroundColor: 'var(--bg-card)', color: 'var(--text)' }}>{s}</option>
             ))}
           </select>
         </div>

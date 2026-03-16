@@ -59,7 +59,7 @@ export default function Hero() {
               <div className="icon-sm icon-blue">
                 <ServiceIcon slug={slug} iconSize={14} />
               </div>
-              <span className="flex-1 text-xs text-white">{desc}</span>
+              <span className="flex-1 text-xs text-[var(--text)]">{desc}</span>
               {badge}
             </div>
           ))}
@@ -78,7 +78,7 @@ export default function Hero() {
               border: '1px solid rgba(24,95,165,0.3)',
               backgroundColor: 'rgba(24,95,165,0.1)',
               backdropFilter: 'blur(8px)',
-              color: '#93C5FD',
+              color: 'var(--hawk-blue)',
             }}
           >
             <span className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse-slow" />
@@ -93,7 +93,7 @@ export default function Hero() {
           style={{ letterSpacing: '-0.04em' }}
           {...fade(0.1)}
         >
-          <span className="text-white block">Sharp Tech.</span>
+          <span className="text-[var(--text)] block">Sharp Tech.</span>
           <span className="text-grad-amber block mt-1">Swift Solutions.</span>
         </motion.h1>
 
@@ -127,7 +127,7 @@ export default function Hero() {
           {metrics.map(({ target, suffix, label }, i) => (
             <div key={label} className="flex items-center gap-10">
               <div className="flex flex-col items-center gap-1">
-                <span className="h-section text-3xl text-white" style={fw}>
+                <span className="h-section text-3xl text-[var(--text)]" style={fw}>
                   <AnimatedCounter target={target} suffix={suffix} />
                 </span>
                 <span className="t-muted text-xs">{label}</span>

@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 import { useTheme } from 'next-themes'
 import { Menu, X, Sun, Moon, CalendarCheck, ChevronDown } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -22,6 +22,11 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen]         = useState(false)
   const { theme, setTheme }     = useTheme()
+  const isClient = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  )
 
   // Scroll detection
   useEffect(() => {
@@ -90,7 +95,7 @@ export default function Navbar() {
           <div className="flex items-center gap-3">
 
             {/* Theme toggle */}
-            {theme ? (
+            {isClient && theme ? (
               <button
                 onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
                 className="w-9 h-9 rounded-xl border border-[var(--border)]

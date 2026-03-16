@@ -99,6 +99,8 @@
   img { max-width: 100%; height: auto; }
   button { cursor: pointer; }
   * { box-sizing: border-box; }
+  select { color: var(--text); background-color: var(--bg-input); }
+  select option { color: var(--text); background-color: var(--bg-card); }
 
   ::selection { background: rgba(24,95,165,0.3); color: var(--text); }
   ::-webkit-scrollbar { width: 5px; height: 5px; }
@@ -120,8 +122,9 @@
   .text-grad-white { background:linear-gradient(135deg,#ffffff,#8B949E); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
 
   /* ── Layout ─────────────────────────────────────────────── */
-  .section-pad { @apply py-20 md:py-28; }
-  .section-pad-sm { @apply py-12 md:py-16; }
+  .section-pad { @apply py-14 md:py-20; }
+  .section-pad-sm { @apply py-10 md:py-14; }
+  .page-hero-pad { @apply pt-24 pb-10 md:pt-28 md:pb-12; }
   .wrap        { @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8; }
   .wrap-sm     { @apply max-w-4xl mx-auto px-4 sm:px-6 lg:px-8; }
   .wrap-xs     { @apply max-w-2xl mx-auto px-4 sm:px-6 lg:px-8; }

@@ -34,7 +34,7 @@ export default function AboutPage() {
       <main>
 
         {/* Hero */}
-        <section className="pt-32 pb-20 bg-hero bg-dot-grid relative overflow-hidden">
+        <section className="page-hero-pad bg-hero bg-dot-grid relative overflow-hidden">
           <div className="wrap relative z-10 text-center">
             <span className="badge-blue mb-4 inline-block">About us</span>
             <h1 className="h-hero font-display mb-5">

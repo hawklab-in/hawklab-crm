@@ -10,14 +10,14 @@ import ServiceIcon from '@/components/ui/ServiceIcon'
 import GradientThumb from '@/components/ui/GradientThumb'
 
 const services = [
-  { slug:'hardware-sales',       title:'Hardware Sales',       desc:'Laptops, PCs, servers, networking gear — sourced and configured.', gradient:'thumb-blue',   category:'Hardware',    price:'₹2,999' },
-  { slug:'laptop-repair',        title:'Laptop & PC Repair',   desc:'Screen, battery, keyboard, motherboard, overheating — we fix it all.', gradient:'thumb-teal',   category:'Hardware',    price:'₹499' },
-  { slug:'it-support-amc',       title:'IT Support & AMC',     desc:'On-site + remote. Annual maintenance contracts for businesses.', gradient:'thumb-purple', category:'Support',     price:'₹4,999/mo' },
-  { slug:'software-development', title:'Software Development', desc:'Custom web apps, mobile apps, APIs and system integrations.', gradient:'thumb-blue',   category:'Software',    price:'₹9,999' },
-  { slug:'automation-ai',        title:'Automation & AI',      desc:'Automate workflows. AI agents that work while you sleep.', gradient:'thumb-amber',  category:'Automation',  price:'₹14,999' },
-  { slug:'cloud-networking',     title:'Cloud & Networking',   desc:'AWS, Azure, VPN, firewall, structured cabling — full infra.', gradient:'thumb-teal',   category:'Software',    price:'₹7,999' },
-  { slug:'cctv-intercom',        title:'CCTV & Intercom',      desc:'IP cameras, DVR/NVR setup, intercom and video doorbells.', gradient:'thumb-red',    category:'Security',    price:'₹6,999' },
-  { slug:'server-setup',         title:'Server Setup',         desc:'Rack servers, NAS, Active Directory, virtualisation (VMware/Proxmox).', gradient:'thumb-green',  category:'Hardware',    price:'₹12,999' },
+  { slug:'hardware-sales',       title:'Hardware Sales',       desc:'Laptops, PCs, servers, networking gear — sourced and configured.', gradient:'thumb-blue',   category:'Hardware' },
+  { slug:'laptop-repair',        title:'Laptop & PC Repair',   desc:'Screen, battery, keyboard, motherboard, overheating — we fix it all.', gradient:'thumb-teal',   category:'Hardware' },
+  { slug:'it-support-amc',       title:'IT Support & AMC',     desc:'On-site + remote. Annual maintenance contracts for businesses.', gradient:'thumb-purple', category:'Support' },
+  { slug:'software-development', title:'Software Development', desc:'Custom web apps, mobile apps, APIs and system integrations.', gradient:'thumb-blue',   category:'Software' },
+  { slug:'automation-ai',        title:'Automation & AI',      desc:'Automate workflows. AI agents that work while you sleep.', gradient:'thumb-amber',  category:'Automation' },
+  { slug:'cloud-networking',     title:'Cloud & Networking',   desc:'AWS, Azure, VPN, firewall, structured cabling — full infra.', gradient:'thumb-teal',   category:'Software' },
+  { slug:'cctv-intercom',        title:'CCTV & Intercom',      desc:'IP cameras, DVR/NVR setup, intercom and video doorbells.', gradient:'thumb-red',    category:'Security' },
+  { slug:'server-setup',         title:'Server Setup',         desc:'Rack servers, NAS, Active Directory, virtualisation (VMware/Proxmox).', gradient:'thumb-green',  category:'Hardware' },
 ]
 
 const TABS = [
@@ -87,13 +87,12 @@ export default function ServicesGrid() {
 
                   {/* Body */}
                     <div className="p-5 flex flex-col flex-1">
-                    <h3 className="h-card text-white text-base">{svc.title}</h3>
+                    <h3 className="h-card text-[var(--text)] text-base">{svc.title}</h3>
                     <p className="t-muted text-xs mt-1 line-clamp-2">{svc.desc}</p>
                     <div
-                      className="mt-4 pt-4 flex items-center justify-between"
+                      className="mt-4 pt-4 flex items-center justify-end"
                       style={{ borderTop: '1px solid var(--border)' }}
                     >
-                      <span className="text-xs font-medium" style={{ color: '#EF9F27' }}>from {svc.price}</span>
                       <ArrowUpRight
                         size={16}
                         className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"

@@ -68,6 +68,7 @@ export default function ServicesGrid() {
                 <Link
                   href={`/services/${svc.slug}`}
                   className="card-hover overflow-hidden group cursor-pointer block h-full"
+                   style={{ display: 'flex', flexDirection: 'column' }}
                 >
                   {/* Thumbnail */}
                   <div className="h-40 relative">
@@ -86,7 +87,7 @@ export default function ServicesGrid() {
                   </div>
 
                   {/* Body */}
-                  <div className="p-5">
+                    <div className="p-5 flex flex-col flex-1">
                     <h3 className="h-card text-white text-base">{svc.title}</h3>
                     <p className="t-muted text-xs mt-1 line-clamp-2">{svc.desc}</p>
                     <div

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState, useCallback } from 'react'
+import { useState } from 'react'
 import { Search, Filter, ChevronDown, X, StickyNote } from 'lucide-react'
 import { getSupabaseClient } from '@/lib/supabase'
 import type { Database } from '@/types/database'

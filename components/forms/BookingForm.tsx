@@ -5,7 +5,6 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
-  Monitor, Wrench, Headphones, Code2, Bot, Cloud, Camera, Server,
   Check, CalendarCheck, MessageCircle, CheckCircle2, Copy, CheckCheck,
   Zap, Clock, Leaf,
 } from 'lucide-react'

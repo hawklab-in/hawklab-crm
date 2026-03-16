@@ -89,7 +89,7 @@ export default function Hero() {
 
         {/* 2. H1 */}
         <motion.h1
-          className="h-hero text-6xl md:text-8xl mt-2"
+            className="h-hero text-4xl sm:text-5xl md:text-7xl lg:text-8xl mt-2"
           style={{ letterSpacing: '-0.04em' }}
           {...fade(0.1)}
         >
@@ -98,7 +98,7 @@ export default function Hero() {
         </motion.h1>
 
         {/* 3. Typewriter line */}
-        <motion.p className="t-muted text-xl mt-6 max-w-2xl" {...fade(0.2)}>
+          <motion.p className="t-muted text-base sm:text-lg md:text-xl mt-6 max-w-2xl px-2" {...fade(0.2)}>
           We handle{' '}
           <TypeWriter
             words={['Laptop Repairs', 'Server Setup', 'IT Support', 'CCTV Installation', 'Software Dev', 'Automation & AI']}

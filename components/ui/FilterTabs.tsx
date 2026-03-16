@@ -15,13 +15,14 @@ interface Props {
 
 export default function FilterTabs({ tabs, value, onChange }: Props) {
   return (
-    <div
-      className="flex gap-1 rounded-full p-1 w-fit"
+    <div className="overflow-x-auto py-2 -my-2 px-2 -mx-2">
+      <div
+        className="flex gap-1 rounded-full p-1 w-fit"
       style={{
         backgroundColor: 'var(--bg-card)',
         border: '1px solid var(--border)',
       }}
-    >
+      >
       {tabs.map((tab) => (
         <button
           key={tab.value}
@@ -40,6 +41,7 @@ export default function FilterTabs({ tabs, value, onChange }: Props) {
           {tab.label}
         </button>
       ))}
+      </div>
     </div>
   )
 }

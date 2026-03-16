@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
+import { SafeImage } from '@/components/ui/SafeImage'
 import { ChevronLeft, Clock } from 'lucide-react'
 
 // Static content for placeholder posts
@@ -13,6 +14,7 @@ const POSTS: Record<
     title: string
     excerpt: string
     content: string
+   featuredImage?: string | null
     tags: string[]
     readingTime: number
     publishedAt: string
@@ -22,6 +24,7 @@ const POSTS: Record<
     title: 'How to Extend the Life of Your Laptop',
     excerpt:
       "Simple maintenance habits can add years to your laptop's life.",
+     featuredImage: null,
     content: `
 ## Clean Your Vents Regularly
 
@@ -59,6 +62,7 @@ Simple habits — using a proper carry bag, not eating over the keyboard, and ke
     title: 'Why Your Business Needs an IT Annual Maintenance Contract',
     excerpt:
       'Reactive IT support is expensive and unpredictable. An AMC changes that.',
+     featuredImage: null,
     content: `
 ## The Problem with Break-Fix IT Support
 
@@ -94,6 +98,7 @@ Any business with 5+ computers and reliance on IT infrastructure benefits from a
     title: "CCTV Buyer's Guide 2026: What to Look for in a Surveillance System",
     excerpt:
       "Not all CCTV systems are equal. Here's what matters before you buy.",
+     featuredImage: null,
     content: `
 ## Resolution: 2MP vs 4MP vs 4K
 

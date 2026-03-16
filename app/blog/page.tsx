@@ -1,9 +1,11 @@
 // ✅ FIXED: /blog page — was missing, caused broken route from Navbar links
+// ✅ FIXED: /blog page — was missing, caused broken route from Navbar links
 import type { Metadata } from 'next'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import Link from 'next/link'
 import SectionHeader from '@/components/ui/SectionHeader'
+import { SafeImage } from '@/components/ui/SafeImage'
 import { ArrowUpRight, Clock } from 'lucide-react'
 
 export const metadata: Metadata = {
@@ -17,6 +19,7 @@ const PLACEHOLDER_POSTS = [
     slug: 'how-to-extend-laptop-life',
     title: 'How to Extend the Life of Your Laptop',
     excerpt: 'Simple maintenance habits — cleaning vents, managing battery health and keeping drivers updated — can add years to your laptop\'s life.',
+   thumbnail: null,
     tags: ['Laptop', 'Maintenance', 'Tips'],
     readingTime: 4,
     publishedAt: '2026-01-15',
@@ -25,6 +28,7 @@ const PLACEHOLDER_POSTS = [
     slug: 'why-your-business-needs-amc',
     title: 'Why Your Business Needs an IT Annual Maintenance Contract',
     excerpt: 'Reactive IT support is expensive and unpredictable. An AMC gives you proactive monitoring, priority response, and predictable costs.',
+   thumbnail: null,
     tags: ['AMC', 'Business', 'IT Support'],
     readingTime: 5,
     publishedAt: '2026-02-03',
@@ -33,6 +37,7 @@ const PLACEHOLDER_POSTS = [
     slug: 'cctv-buyer-guide-2026',
     title: "CCTV Buyer's Guide 2026: What to Look for in a Surveillance System",
     excerpt: 'Not all CCTV systems are equal. Learn about resolution, night vision, storage options and remote viewing before you buy.',
+   thumbnail: null,
     tags: ['CCTV', 'Security', 'Guide'],
     readingTime: 6,
     publishedAt: '2026-02-20',
@@ -66,16 +71,26 @@ export default function BlogPage() {
           <div className="wrap">
             <SectionHeader label="Latest posts" title="Articles & guides" align="center" />
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 mt-12">
-              {PLACEHOLDER_POSTS.map(({ slug, title, excerpt, tags, readingTime, publishedAt }) => (
+              {PLACEHOLDER_POSTS.map(({ slug, title, excerpt, thumbnail, tags, readingTime, publishedAt }) => (
                 <Link
                   key={slug}
                   href={`/blog/${slug}`}
                   className="group card card-hover overflow-hidden flex flex-col"
                 >
-                  {/* Cover */}
-                  <div className="h-36 bg-hero bg-dot-grid flex items-center justify-center shrink-0">
-                    <span className="font-display text-5xl font-bold text-white/20">HL</span>
-                  </div>
+                  {/* Cover Image */}
+                  {thumbnail ? (
+                    <SafeImage
+                      src={thumbnail}
+                      alt={title}
+                      width={400}
+                      height={160}
+                      className="h-36 w-full object-cover shrink-0"
+                    />
+                  ) : (
+                    <div className="h-36 bg-hero bg-dot-grid flex items-center justify-center shrink-0">
+                      <span className="font-display text-5xl font-bold opacity-10">HL</span>
+                    </div>
+                  )}
 
                   <div className="p-5 flex flex-col flex-1">
                     <div className="flex flex-wrap gap-1 mb-3">

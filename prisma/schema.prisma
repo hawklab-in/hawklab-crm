@@ -1,0 +1,477 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Contact {
+  id            String                  @id @default(cuid())
+  email         String                  @unique
+  phone         String?
+  name          String
+  source        ContactSource
+  crmId         String?                 @unique
+  createdAt     DateTime                @default(now())
+  updatedAt     DateTime                @updatedAt
+  leads         Lead[]
+  bookings      Booking[]
+  applications  FreelancerApplication[]
+  tickets       Ticket[]
+}
+
+model Lead {
+  id             String      @id @default(cuid())
+  contactId      String
+  contact        Contact     @relation(fields: [contactId], references: [id], onDelete: Cascade)
+  status         LeadStatus
+  source         String
+  metadata       Json?
+  idempotencyKey String      @unique
+  createdAt      DateTime    @default(now())
+  @@index([contactId])
+}
+
+model Booking {
+  id             String        @id @default(cuid())
+  contactId      String
+  contact        Contact       @relation(fields: [contactId], references: [id], onDelete: Cascade)
+  serviceType    String
+  scheduledAt    DateTime
+  status         BookingStatus
+  crmTicketId    String?
+  idempotencyKey String        @unique
+  metadata       Json?
+  createdAt      DateTime      @default(now())
+  @@index([contactId])
+}
+
+model FreelancerApplication {
+  id             String            @id @default(cuid())
+  contactId      String
+  contact        Contact           @relation(fields: [contactId], references: [id], onDelete: Cascade)
+  role           String
+  status         ApplicationStatus
+  cvUrl          String?
+  idempotencyKey String            @unique
+  metadata       Json?
+  createdAt      DateTime          @default(now())
+  @@index([contactId])
+}
+
+model IntakeIdempotency {
+  id             String   @id @default(cuid())
+  endpoint       String
+  idempotencyKey String
+  payloadHash    String
+  responseCode   Int
+  responseBody   Json
+  createdAt      DateTime @default(now())
+  @@unique([endpoint, idempotencyKey])
+}
+
+model IntakeReplayNonce {
+  id        String   @id @default(cuid())
+  nonce     String   @unique
+  createdAt DateTime @default(now())
+}
+
+model Tenant {
+  id             String          @id @default(cuid())
+  name           String
+  slug           String          @unique
+  plan           Plan            @default(FREE)
+  logoUrl        String?
+  primaryColor   String?
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  users          User[]
+  clients        Client[]
+  tickets        Ticket[]
+  invoices       Invoice[]
+  assets         Asset[]
+  kbArticles     KBArticle[]
+  emailTemplates EmailTemplate[]
+  emailLogs      EmailLog[]
+  subscription   Subscription?
+  auditLogs      AuditLog[]
+}
+
+model User {
+  id              String        @id @default(cuid())
+  tenantId        String
+  supabaseId      String        @unique
+  name            String
+  email           String
+  role            Role          @default(AGENT)
+  avatar          String?
+  timezone        String        @default("UTC")
+  workingHours    Json?
+  availability    Availability  @default(ONLINE)
+  signature       String?
+  createdAt       DateTime      @default(now())
+  tenant          Tenant        @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  assignedTickets Ticket[]
+  replies         TicketReply[]
+  timeEntries     TimeEntry[]
+  auditLogs       AuditLog[]
+  @@index([tenantId])
+  @@index([supabaseId])
+}
+
+model Client {
+  id           String    @id @default(cuid())
+  tenantId     String
+  name         String
+  company      String?
+  email        String
+  phone        String?
+  timezone     String?
+  slaTier      SlaTier   @default(BRONZE)
+  notes        String?
+  tags         String[]
+  contractType String?
+  healthScore  Int       @default(100)
+  portalAccess Boolean   @default(false)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  tenant       Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  tickets      Ticket[]
+  invoices     Invoice[]
+  assets       Asset[]
+  @@index([tenantId])
+  @@index([tenantId, email])
+}
+
+model Asset {
+  id             String      @id @default(cuid())
+  tenantId       String
+  clientId       String
+  name           String
+  type           AssetType
+  serialNumber   String?
+  purchaseDate   DateTime?
+  warrantyExpiry DateTime?
+  status         AssetStatus @default(ACTIVE)
+  notes          String?
+  ipAddress      String?
+  createdAt      DateTime    @default(now())
+  tenant         Tenant      @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  client         Client      @relation(fields: [clientId], references: [id])
+  tickets        Ticket[]
+  @@index([tenantId])
+  @@index([tenantId, clientId])
+  @@index([warrantyExpiry])
+}
+
+model Ticket {
+  id           String        @id @default(cuid())
+  tenantId     String
+  clientId     String
+  contactId    String?
+  agentId      String?
+  assetId      String?
+  title        String
+  description  String
+  status       TicketStatus  @default(OPEN)
+  priority     Priority      @default(MEDIUM)
+  tags         String[]
+  customFields Json?
+  slaDueAt     DateTime?
+  slaBreached  Boolean       @default(false)
+  csatScore    Int?
+  mergedIntoId String?
+  sourceType   TicketSource?
+  sourceId     String?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  resolvedAt   DateTime?
+  closedAt     DateTime?
+  tenant       Tenant        @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  client       Client        @relation(fields: [clientId], references: [id])
+  contact      Contact?      @relation(fields: [contactId], references: [id], onDelete: SetNull)
+  agent        User?         @relation(fields: [agentId], references: [id])
+  asset        Asset?        @relation(fields: [assetId], references: [id])
+  replies      TicketReply[]
+  timeEntries  TimeEntry[]
+  @@index([tenantId, status])
+  @@index([tenantId, priority])
+  @@index([tenantId, agentId])
+  @@index([tenantId, clientId])
+  @@index([contactId])
+  @@index([createdAt(sort: Desc)])
+  @@index([slaDueAt])
+}
+
+model TicketReply {
+  id          String   @id @default(cuid())
+  ticketId    String
+  authorId    String
+  body        String
+  isInternal  Boolean  @default(false)
+  attachments String[]
+  createdAt   DateTime @default(now())
+  ticket      Ticket   @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  author      User     @relation(fields: [authorId], references: [id])
+  @@index([ticketId])
+}
+
+model TimeEntry {
+  id          String      @id @default(cuid())
+  ticketId    String
+  agentId     String
+  minutes     Int
+  description String?
+  billable    Boolean     @default(true)
+  loggedAt    DateTime    @default(now())
+  ticket      Ticket      @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  agent       User        @relation(fields: [agentId], references: [id])
+  invoiceItem InvoiceItem?
+  @@index([ticketId])
+  @@index([agentId])
+}
+
+model Invoice {
+  id              String          @id @default(cuid())
+  tenantId        String
+  clientId        String
+  status          InvoiceStatus   @default(DRAFT)
+  currency        String          @default("USD")
+  taxRate         Float           @default(0)
+  total           Float
+  dueDate         DateTime?
+  paidAt          DateTime?
+  paymentMethod   String?
+  paymentNotes    String?
+  isRecurring     Boolean         @default(false)
+  recurringCycle  RecurringCycle?
+  nextInvoiceDate DateTime?
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+  tenant          Tenant          @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  client          Client          @relation(fields: [clientId], references: [id])
+  items           InvoiceItem[]
+  @@index([tenantId, status])
+  @@index([tenantId, clientId])
+  @@index([dueDate])
+}
+
+model InvoiceItem {
+  id          String     @id @default(cuid())
+  invoiceId   String
+  description String
+  quantity    Float
+  unitPrice   Float
+  timeEntryId String?    @unique
+  invoice     Invoice    @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  timeEntry   TimeEntry? @relation(fields: [timeEntryId], references: [id])
+}
+
+model KBArticle {
+  id              String       @id @default(cuid())
+  tenantId        String
+  title           String
+  body            String
+  category        String
+  subcategory     String?
+  visibility      KBVisibility @default(PUBLIC)
+  viewCount       Int          @default(0)
+  helpfulCount    Int          @default(0)
+  notHelpfulCount Int          @default(0)
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+  tenant          Tenant       @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  @@index([tenantId, visibility])
+  @@index([tenantId, category])
+}
+
+model EmailTemplate {
+  id           String       @id @default(cuid())
+  tenantId     String
+  triggerEvent EmailTrigger
+  subject      String
+  htmlBody     String
+  isActive     Boolean      @default(true)
+  createdAt    DateTime     @default(now())
+  tenant       Tenant       @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  @@unique([tenantId, triggerEvent])
+}
+
+model EmailLog {
+  id           String       @id @default(cuid())
+  tenantId     String
+  triggerEvent EmailTrigger
+  recipient    String
+  subject      String
+  status       EmailStatus  @default(SENT)
+  resendId     String?
+  sentAt       DateTime     @default(now())
+  tenant       Tenant       @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  @@index([tenantId])
+  @@index([tenantId, triggerEvent])
+}
+
+model Subscription {
+  id          String    @id @default(cuid())
+  tenantId    String    @unique
+  plan        Plan      @default(FREE)
+  status      SubStatus @default(ACTIVE)
+  trialEndsAt DateTime?
+  renewsAt    DateTime?
+  assignedBy  String?
+  createdAt   DateTime  @default(now())
+  tenant      Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  tenantId   String
+  userId     String
+  action     String
+  entityType String
+  entityId   String
+  metadata   Json?
+  createdAt  DateTime @default(now())
+  tenant     Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  user       User     @relation(fields: [userId], references: [id])
+  @@index([tenantId, entityType, entityId])
+  @@index([tenantId, createdAt(sort: Desc)])
+}
+
+enum Role {
+  SUPER_ADMIN
+  ADMIN
+  AGENT
+  VIEWER
+}
+
+enum Availability {
+  ONLINE
+  BUSY
+  AWAY
+  OFFLINE
+}
+
+enum SlaTier {
+  BRONZE
+  SILVER
+  GOLD
+}
+
+enum AssetType {
+  COMPUTER
+  SERVER
+  ROUTER
+  SWITCH
+  SOFTWARE_LICENSE
+  IP_ADDRESS
+  OTHER
+}
+
+enum AssetStatus {
+  ACTIVE
+  RETIRED
+  UNDER_REPAIR
+}
+
+enum TicketStatus {
+  OPEN
+  IN_PROGRESS
+  PENDING_CLIENT
+  RESOLVED
+  CLOSED
+}
+
+enum Priority {
+  LOW
+  MEDIUM
+  HIGH
+  CRITICAL
+}
+
+enum InvoiceStatus {
+  DRAFT
+  SENT
+  PAID
+  OVERDUE
+  VOID
+}
+
+enum RecurringCycle {
+  WEEKLY
+  MONTHLY
+}
+
+enum KBVisibility {
+  PUBLIC
+  INTERNAL
+}
+
+enum EmailTrigger {
+  TICKET_CREATED
+  TICKET_STATUS_CHANGED
+  TICKET_ASSIGNED
+  SLA_BREACHED
+  SLA_WARNING
+  INVOICE_SENT
+  INVOICE_OVERDUE
+  AGENT_DIGEST
+  WARRANTY_EXPIRY
+}
+
+enum EmailStatus {
+  SENT
+  DELIVERED
+  FAILED
+  BOUNCED
+}
+
+enum ContactSource {
+  HAWKLAB_FORM
+  CRM_MANUAL
+  BACKFILL
+}
+
+enum LeadStatus {
+  NEW
+  QUALIFIED
+  CONVERTED
+  LOST
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+}
+
+enum ApplicationStatus {
+  NEW
+  REVIEWING
+  SHORTLISTED
+  REJECTED
+  HIRED
+}
+
+enum TicketSource {
+  BOOKING
+  APPLICATION
+  LEAD
+  MANUAL
+}
+
+enum Plan {
+  FREE
+  STARTER
+  PRO
+  ENTERPRISE
+}
+
+enum SubStatus {
+  ACTIVE
+  TRIALING
+  CANCELLED
+  EXPIRED
+}

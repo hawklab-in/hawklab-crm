@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-base: #040407;
+  --bg-surface: #0d0d12;
+  --bg-elevated: #13131a;
+  --bg-border: #1e1e2e;
+  --accent-primary: #4f6ef7;
+  --accent-hover: #6b85ff;
+  --accent-glow: rgba(79, 110, 247, 0.25);
+  --accent-subtle: rgba(79, 110, 247, 0.1);
+  --accent-secondary: #9b5cf6;
+  --accent-gradient: linear-gradient(135deg, #4f6ef7 0%, #9b5cf6 100%);
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --info: #38bdf8;
+  --text-primary: #f0f0ff;
+  --text-secondary: #9898b8;
+  --text-muted: #5a5a7a;
+  --priority-low: #22c55e;
+  --priority-medium: #f59e0b;
+  --priority-high: #f97316;
+  --priority-critical: #ef4444;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-base);
+  background-image: radial-gradient(rgba(79, 110, 247, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.glass-card {
+  border-radius: 1rem;
+  border: 1px solid #1e1e2e;
+  background: rgb(13 13 18 / 0.8);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 32px rgb(0 0 0 / 0.4), inset 0 1px 0 rgb(255 255 255 / 0.04);
+  transition: all 0.2s ease;
+}
+
+.glass-card:hover {
+  border-color: rgb(79 110 247 / 0.35);
+  box-shadow: 0 0 20px rgb(79 110 247 / 0.25);
+}

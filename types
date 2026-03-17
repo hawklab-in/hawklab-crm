@@ -1,0 +1,26 @@
+import type { Prisma } from '@prisma/client'
+
+// Re-export hydrated model types for use across the app
+export type TicketWithRelations = Prisma.TicketGetPayload<{
+  include: { client: true; agent: true; asset: true }
+}>
+
+export type ClientWithTickets = Prisma.ClientGetPayload<{
+  include: { tickets: true; invoices: true }
+}>
+
+export type InvoiceWithItems = Prisma.InvoiceGetPayload<{
+  include: { items: true; client: true }
+}>
+
+export type UserWithTenant = Prisma.UserGetPayload<{
+  include: { tenant: { include: { subscription: true } } }
+}>
+
+export type PaginatedResponse<T> = {
+  items: T[]
+  total: number
+  page: number
+  limit: number
+  pages: number
+}

@@ -9,7 +9,7 @@ const RATE_LIMITS = {
   '/signup': { requests: 3, windowMs: 60 * 60 * 1000 },
 }
 
-export async function middleware(req: NextRequest) {
+export async function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl
   const rule = Object.entries(RATE_LIMITS).find(([path]) => pathname.startsWith(path))
 

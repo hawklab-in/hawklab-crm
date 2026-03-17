@@ -88,3 +88,20 @@ Initial integration pass for HawkLab + CRM into `hawklab-unified`, including sec
 ### Remaining Notes
 - Build emits Next 16 deprecation warning for `middleware.ts` (recommend migration to `proxy.ts`).
 - Repo is not initialized as Git in `D:\CRM\hawklab-unified`, so automated commit cannot be created here until `.git` exists.
+
+## Update 2026-03-17 (Pending Tasks Progress)
+
+### Completed
+- Git repository initialized and pushed to GitHub (`hawklab-in/hawklab-crm`).
+- Middleware migration completed:
+  - removed `middleware.ts`
+  - added `proxy.ts` with equivalent logic
+- Prisma tasks completed:
+  - `npm run prisma:validate` passed
+  - `npm run prisma:migrate -- --name unified_init` passed
+  - migration created/applied: `prisma/migrations/20260317022840_unified_init/migration.sql`
+
+### Blocked
+- Backfill dry-run and execute are blocked by missing env values:
+  - `NEXT_PUBLIC_SUPABASE_URL`
+  - `SUPABASE_SERVICE_ROLE_KEY`

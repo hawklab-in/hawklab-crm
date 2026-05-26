@@ -9,6 +9,8 @@ const services = [
   { label: 'Laptop Repair',       href: '/services/laptop-repair' },
   { label: 'IT Support & AMC',    href: '/services/it-support-amc' },
   { label: 'Software Development',href: '/services/software-development' },
+  { label: 'Website Development', href: '/services/website-development' },
+  { label: 'CRM & E-commerce',    href: '/services/crm-ecommerce-development' },
   { label: 'Automation & AI',     href: '/services/automation-ai' },
   { label: 'Cloud & Networking',  href: '/services/cloud-networking' },
   { label: 'CCTV & Intercom',     href: '/services/cctv-intercom' },
@@ -18,6 +20,7 @@ const services = [
 const company = [
   { label: 'About',               href: '/about' },
   { label: 'Blog',                href: '/blog' },
+  { label: 'Portfolio',           href: 'https://vaishal.hawklab.in' },
   { label: 'Contact',             href: '/contact' },
   { label: 'Book a Service',      href: '/booking' },
   { label: 'Freelancer Network',  href: '/about#freelancer' },
@@ -109,23 +112,44 @@ export default function Footer() {
           <div>
             <h3 className="t-label mb-5">Company</h3>
             <ul className="space-y-2.5">
-              {company.map(({ label, href }) => (
-                <li key={href}>
-                  <Link
-                    href={href}
-                    className="group flex items-center gap-1 text-sm transition-colors duration-200"
-                    style={{ color: 'rgba(255,255,255,0.5)' }}
-                    onMouseEnter={(e) => (e.currentTarget.style.color = '#ffffff')}
-                    onMouseLeave={(e) => (e.currentTarget.style.color = 'rgba(255,255,255,0.5)')}
-                  >
-                    <ChevronRight
-                      size={12}
-                      className="opacity-0 group-hover:opacity-100 -translate-x-1 group-hover:translate-x-0 transition-all duration-200"
-                    />
-                    {label}
-                  </Link>
-                </li>
-              ))}
+              {company.map(({ label, href }) => {
+                const isExternal = href.startsWith('http')
+                return (
+                  <li key={href}>
+                    {isExternal ? (
+                      <a
+                        href={href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group flex items-center gap-1 text-sm transition-colors duration-200"
+                        style={{ color: 'rgba(255,255,255,0.5)' }}
+                        onMouseEnter={(e) => (e.currentTarget.style.color = '#ffffff')}
+                        onMouseLeave={(e) => (e.currentTarget.style.color = 'rgba(255,255,255,0.5)')}
+                      >
+                        <ChevronRight
+                          size={12}
+                          className="opacity-0 group-hover:opacity-100 -translate-x-1 group-hover:translate-x-0 transition-all duration-200"
+                        />
+                        {label}
+                      </a>
+                    ) : (
+                      <Link
+                        href={href}
+                        className="group flex items-center gap-1 text-sm transition-colors duration-200"
+                        style={{ color: 'rgba(255,255,255,0.5)' }}
+                        onMouseEnter={(e) => (e.currentTarget.style.color = '#ffffff')}
+                        onMouseLeave={(e) => (e.currentTarget.style.color = 'rgba(255,255,255,0.5)')}
+                      >
+                        <ChevronRight
+                          size={12}
+                          className="opacity-0 group-hover:opacity-100 -translate-x-1 group-hover:translate-x-0 transition-all duration-200"
+                        />
+                        {label}
+                      </Link>
+                    )}
+                  </li>
+                )
+              })}
             </ul>
           </div>
 

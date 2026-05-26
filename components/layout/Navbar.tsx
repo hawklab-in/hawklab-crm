@@ -14,6 +14,7 @@ const NAV_LINKS = [
   { label: 'Products',  href: '/products' },
   { label: 'About',     href: '/about' },
   { label: 'Blog',      href: '/blog' },
+  { label: 'Portfolio', href: 'https://vaishal.hawklab.in' },
   { label: 'Contact',   href: '/contact' },
 ]
 
@@ -62,12 +63,14 @@ export default function Navbar() {
           {/* Center nav — desktop */}
           <nav className="hidden lg:flex items-center gap-1" aria-label="Main navigation">
             {NAV_LINKS.map(link => {
-              const isActive = pathname === link.href ||
-                               pathname.startsWith(link.href + '/')
+              const isExternal = link.href.startsWith('http')
+              const isActive = !isExternal && (pathname === link.href || pathname.startsWith(link.href + '/'))
               return (
                 <Link
                   key={link.href}
                   href={link.href}
+                  target={isExternal ? '_blank' : undefined}
+                  rel={isExternal ? 'noopener noreferrer' : undefined}
                   className={cn(
                     'relative px-4 py-2 text-sm font-body rounded-lg',
                     'transition-colors duration-200',
@@ -178,8 +181,8 @@ export default function Navbar() {
             {/* Nav links */}
             <nav className="flex-1 overflow-y-auto px-4 py-6 space-y-1">
               {NAV_LINKS.map((link, i) => {
-                const isActive = pathname === link.href ||
-                                 pathname.startsWith(link.href + '/')
+                const isExternal = link.href.startsWith('http')
+                const isActive = !isExternal && (pathname === link.href || pathname.startsWith(link.href + '/'))
                 return (
                   <motion.div
                     key={link.href}
@@ -190,6 +193,8 @@ export default function Navbar() {
                     <Link
                       href={link.href}
                       onClick={() => setOpen(false)}
+                      target={isExternal ? '_blank' : undefined}
+                      rel={isExternal ? 'noopener noreferrer' : undefined}
                       className={cn(
                         'flex items-center justify-between',
                         'px-4 py-3.5 rounded-xl text-base font-body',

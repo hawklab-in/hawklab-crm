@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 460" role="img" aria-labelledby="title it-support-amc-desc">
+  <title>IT support illustration</title>
+  <desc id="it-support-amc-desc">A headset with a shield representing IT support and AMC services.</desc>
+  <rect width="720" height="460" rx="40" fill="#0f172a"/>
+  <circle cx="360" cy="190" r="90" fill="#111827"/>
+  <path d="M342 132h36v28h-36z" fill="#38bdf8"/>
+  <path d="M300 214h120a10 10 0 0 1 10 10v32a40 40 0 0 1-40 40H330a40 40 0 0 1-40-40v-32a10 10 0 0 1 10-10z" fill="#2563eb"/>
+  <path d="M320 246h80v14h-80z" fill="#f8fafc" opacity="0.8"/>
+  <path d="M210 196a90 90 0 0 1 180-56" stroke="#38bdf8" stroke-width="20" fill="none" stroke-linecap="round"/>
+  <path d="M210 210a90 90 0 0 0 180 0" stroke="#38bdf8" stroke-width="20" fill="none" stroke-linecap="round"/>
+  <path d="M270 320h180v22H270z" fill="#0f172a"/>
+  <path d="M426 120l32-28 18 20-22 22-28-14z" fill="#f97316"/>
+  <path d="M408 114l12-48 34 14-20 34-26-0.4z" fill="#fbbf24"/>
+  <text x="108" y="430" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="34" font-weight="600">Tech Support</text>
+</svg>

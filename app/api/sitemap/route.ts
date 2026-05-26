@@ -9,6 +9,8 @@ const SERVICE_SLUGS = [
   'laptop-repair',
   'it-support-amc',
   'software-development',
+  'website-development',
+  'crm-ecommerce-development',
   'automation-ai',
   'cloud-networking',
   'cctv-intercom',

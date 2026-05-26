@@ -6,6 +6,7 @@ import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import CTABanner from '@/components/sections/CTABanner'
 import ServiceIcon from '@/components/ui/ServiceIcon'
+import { SafeImage } from '@/components/ui/SafeImage'
 import { ChevronLeft, Check } from 'lucide-react'
 
 const SERVICES: Record<
@@ -13,6 +14,7 @@ const SERVICES: Record<
   {
     icon: string
     title: string
+    image?: string
     description: string
     longDescription: string
     highlights: string[]
@@ -22,6 +24,7 @@ const SERVICES: Record<
   'hardware-sales': {
     icon: '🖥️',
     title: 'Hardware Sales',
+    image: '/images/services/hardware-sales.svg',
     description: 'Laptops, desktops, peripherals and networking hardware at competitive prices.',
     longDescription:
       'HawkLab sources genuine hardware from authorised distributors — Dell, HP, Lenovo, Asus, Acer and more. Whether you need a single laptop or 50 workstations, we offer competitive pricing, warranty management, and post-sales support.',
@@ -39,6 +42,7 @@ const SERVICES: Record<
   'laptop-repair': {
     icon: '🔧',
     title: 'Laptop & PC Repair',
+    image: '/images/services/laptop-repair.svg',
     description: 'Screen replacement, motherboard repair, data recovery and hardware upgrades.',
     longDescription:
       'Our certified technicians handle all laptop and PC repairs with genuine spare parts. We service all major brands and models. Same-day service available for common repairs. All repairs carry a 90-day warranty.',
@@ -56,6 +60,7 @@ const SERVICES: Record<
   'it-support-amc': {
     icon: '🛡️',
     title: 'IT Support & AMC',
+    image: '/images/services/it-support-amc.svg',
     description: 'Annual Maintenance Contracts with proactive monitoring and priority support.',
     longDescription:
       'Our AMC plans cover all your IT infrastructure — computers, servers, printers, networking equipment. A dedicated engineer handles your account with monthly health check reports and priority resolution SLAs.',
@@ -73,6 +78,7 @@ const SERVICES: Record<
   'software-development': {
     icon: '💻',
     title: 'Software Development',
+    image: '/images/services/software-development.svg',
     description: 'Custom web apps, CRMs, ERPs and automation dashboards.',
     longDescription:
       'We build modern, fast and scalable web applications using Next.js, React, Supabase and cloud infrastructure. From a simple booking system to a full enterprise ERP — we design, develop, deploy and maintain it.',
@@ -87,9 +93,46 @@ const SERVICES: Record<
       { q: 'Do you offer maintenance post-launch?', a: 'Yes, all projects include 6 months of bug-fix support and optional extended maintenance.' },
     ],
   },
+  'website-development': {
+    icon: '🌐',
+    title: 'Website Development',
+    image: '/images/services/website-development.svg',
+    description: 'Static and dynamic website development for businesses, portfolios and online storefronts.',
+    longDescription:
+      'HawkLab builds modern websites that work as brochure sites, product catalogues, landing pages and dynamic web apps. We deliver SEO-friendly static pages, user-friendly content management, and secure integrations for payments, bookings and contact workflows.',
+    highlights: [
+      'Responsive static & dynamic sites',
+      'SEO-friendly performance',
+      'CMS or headless content workflows',
+      'Payment, booking, and chat integration',
+    ],
+    faq: [
+      { q: 'Can you build both static and dynamic websites?', a: 'Yes. We create fast static sites as well as dynamic web applications with forms, dashboards and e-commerce features.' },
+      { q: 'Do you provide hosting and deployment?', a: 'Yes. We support Vercel, Netlify, Supabase, custom hosting, and can help with domain setup and SSL.' },
+    ],
+  },
+  'crm-ecommerce-development': {
+    icon: '🛒',
+    title: 'CRM & E-commerce Development',
+    image: '/images/services/crm-ecommerce-development.svg',
+    description: 'Custom CRM systems and online stores that automate sales, leads and customer journeys.',
+    longDescription:
+      'Whether you need a CRM to track leads, automate follow-ups, or a secure e-commerce storefront with catalog, cart and payment gateway, HawkLab builds systems tailored to your business. We integrate inventory, customer communications and analytics into one easy-to-use web experience.',
+    highlights: [
+      'Custom CRM dashboards',
+      'Online store setup & payment gateway',
+      'Customer journeys & sales automation',
+      'Inventory, orders, and reporting',
+    ],
+    faq: [
+      { q: 'Can you integrate payment gateways?', a: 'Yes, we support Razorpay, Stripe, PayPal, UPI and more for secure online checkout.' },
+      { q: 'Will the CRM support mobile sales teams?', a: 'Yes, we build responsive dashboards and lead management tools that work on desktop and mobile.' },
+    ],
+  },
   'automation-ai': {
     icon: '🤖',
     title: 'Automation & AI',
+    image: '/images/services/automation-ai.svg',
     description: 'Automate workflows, integrate AI and build smart business pipelines.',
     longDescription:
       'We implement RPA bots, AI-powered document processing, API integrations and custom automation pipelines that save your team hundreds of hours per year. We work with tools like n8n, Make, Zapier and custom Python automation.',
@@ -107,6 +150,7 @@ const SERVICES: Record<
   'cloud-networking': {
     icon: '☁️',
     title: 'Cloud & Networking',
+    image: '/images/services/cloud-networking.svg',
     description: 'Cloud migrations, VPN, firewall, structured cabling and wireless networks.',
     longDescription:
       'From setting up a simple office Wi-Fi to migrating your entire infrastructure to AWS or GCP — our network engineers handle end-to-end cloud and networking projects with proper documentation and ongoing support.',
@@ -124,6 +168,7 @@ const SERVICES: Record<
   'cctv-intercom': {
     icon: '📷',
     title: 'CCTV & Intercom',
+    image: '/images/services/cctv-intercom.svg',
     description: 'HD CCTV, video door phones, access control and remote monitoring.',
     longDescription:
       'We supply and install 2MP–8MP CCTV systems with night vision, remote viewing apps, and cloud backup. We also install video door phones, biometric access control, and boom barriers for enterprises and residences.',
@@ -141,6 +186,7 @@ const SERVICES: Record<
   'server-setup': {
     icon: '🗄️',
     title: 'Server Setup',
+    image: '/images/services/server-setup.svg',
     description: 'On-premises server installation, RAID, NAS, AD and virtualisation.',
     longDescription:
       'Whether you need a simple NAS for a small office or a full rack deployment with virtualisation for an enterprise, our server engineers deliver end-to-end hardware setup, OS installation, RAID configuration, Active Directory and backup solutions.',
@@ -236,6 +282,15 @@ export default async function ServiceDetailPage({
             {/* Sidebar */}
             <div className="space-y-6">
               <div className="card p-6">
+                {service.image && (
+                  <SafeImage
+                    src={service.image}
+                    alt={`${service.title} illustration`}
+                    width={540}
+                    height={220}
+                    className="mb-5 h-48 w-full rounded-3xl overflow-hidden"
+                  />
+                )}
                 <h3 className="font-display font-semibold text-[var(--fg)] mb-4">What&apos;s included</h3>
                 <ul className="space-y-2.5 mb-6">
                   {service.highlights.map((h) => (

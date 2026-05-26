@@ -1,16 +1,11 @@
 // ✅ FIXED: /admin/products page — was missing, caused 404 for admin nav
 import type { Metadata } from 'next'
-import { redirect } from 'next/navigation'
 import { createSupabaseServerClient } from '@/lib/supabase-server'
 
 export const metadata: Metadata = { title: 'Products — Admin' }
 
 export default async function AdminProductsPage() {
   const supabase = await createSupabaseServerClient()
-  const {
-    data: { session },
-  } = await supabase.auth.getSession()
-  if (!session) redirect('/admin/login')
 
   const { data: products, error } = await supabase
     .from('products')

@@ -8,16 +8,19 @@ import SectionHeader from '@/components/ui/SectionHeader'
 import FilterTabs from '@/components/ui/FilterTabs'
 import ServiceIcon from '@/components/ui/ServiceIcon'
 import GradientThumb from '@/components/ui/GradientThumb'
+import { SafeImage } from '@/components/ui/SafeImage'
 
 const services = [
-  { slug:'hardware-sales',       title:'Hardware Sales',       desc:'Laptops, PCs, servers, networking gear — sourced and configured.', gradient:'thumb-blue',   category:'Hardware' },
-  { slug:'laptop-repair',        title:'Laptop & PC Repair',   desc:'Screen, battery, keyboard, motherboard, overheating — we fix it all.', gradient:'thumb-teal',   category:'Hardware' },
-  { slug:'it-support-amc',       title:'IT Support & AMC',     desc:'On-site + remote. Annual maintenance contracts for businesses.', gradient:'thumb-purple', category:'Support' },
-  { slug:'software-development', title:'Software Development', desc:'Custom web apps, mobile apps, APIs and system integrations.', gradient:'thumb-blue',   category:'Software' },
-  { slug:'automation-ai',        title:'Automation & AI',      desc:'Automate workflows. AI agents that work while you sleep.', gradient:'thumb-amber',  category:'Automation' },
-  { slug:'cloud-networking',     title:'Cloud & Networking',   desc:'AWS, Azure, VPN, firewall, structured cabling — full infra.', gradient:'thumb-teal',   category:'Software' },
-  { slug:'cctv-intercom',        title:'CCTV & Intercom',      desc:'IP cameras, DVR/NVR setup, intercom and video doorbells.', gradient:'thumb-red',    category:'Security' },
-  { slug:'server-setup',         title:'Server Setup',         desc:'Rack servers, NAS, Active Directory, virtualisation (VMware/Proxmox).', gradient:'thumb-green',  category:'Hardware' },
+  { slug:'hardware-sales',       title:'Hardware Sales',       desc:'Laptops, PCs, servers, networking gear — sourced and configured.', gradient:'thumb-blue',   category:'Hardware', image: '/images/services/hardware-sales.svg' },
+  { slug:'laptop-repair',        title:'Laptop & PC Repair',   desc:'Screen, battery, keyboard, motherboard, overheating — we fix it all.', gradient:'thumb-teal',   category:'Hardware', image: '/images/services/laptop-repair.svg' },
+  { slug:'it-support-amc',       title:'IT Support & AMC',     desc:'On-site + remote. Annual maintenance contracts for businesses.', gradient:'thumb-purple', category:'Support', image: '/images/services/it-support-amc.svg' },
+  { slug:'software-development', title:'Software Development', desc:'Custom web apps, mobile apps, APIs and system integrations.', gradient:'thumb-blue',   category:'Software', image: '/images/services/software-development.svg' },
+  { slug:'website-development',  title:'Website Development',  desc:'Static and dynamic website development for brands, portfolios, and online businesses.', gradient:'thumb-blue', category:'Software', image: '/images/services/website-development.svg' },
+  { slug:'crm-ecommerce-development', title:'CRM & E-commerce Development', desc:'Custom CRM systems and online stores that automate sales, leads and customer journeys.', gradient:'thumb-purple', category:'Software', image: '/images/services/crm-ecommerce-development.svg' },
+  { slug:'automation-ai',        title:'Automation & AI',      desc:'Automate workflows. AI agents that work while you sleep.', gradient:'thumb-amber',  category:'Automation', image: '/images/services/automation-ai.svg' },
+  { slug:'cloud-networking',     title:'Cloud & Networking',   desc:'AWS, Azure, VPN, firewall, structured cabling — full infra.', gradient:'thumb-teal',   category:'Software', image: '/images/services/cloud-networking.svg' },
+  { slug:'cctv-intercom',        title:'CCTV & Intercom',      desc:'IP cameras, DVR/NVR setup, intercom and video doorbells.', gradient:'thumb-red',    category:'Security', image: '/images/services/cctv-intercom.svg' },
+  { slug:'server-setup',         title:'Server Setup',         desc:'Rack servers, NAS, Active Directory, virtualisation (VMware/Proxmox).', gradient:'thumb-green',  category:'Hardware', image: '/images/services/server-setup.svg' },
 ]
 
 const TABS = [
@@ -88,6 +91,15 @@ export default function ServicesGrid() {
                   {/* Body */}
                     <div className="p-5 flex flex-col flex-1">
                     <h3 className="h-card text-[var(--text)] text-base">{svc.title}</h3>
+                    {svc.image && (
+                      <SafeImage
+                        src={svc.image}
+                        alt={`${svc.title} illustration`}
+                        width={360}
+                        height={140}
+                        className="mb-3 mt-3 h-24 w-full rounded-3xl overflow-hidden"
+                      />
+                    )}
                     <p className="t-muted text-xs mt-1 line-clamp-2">{svc.desc}</p>
                     <div
                       className="mt-4 pt-4 flex items-center justify-end"

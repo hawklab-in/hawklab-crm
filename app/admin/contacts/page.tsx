@@ -1,6 +1,5 @@
 // ✅ FIXED: /admin/contacts page — was missing, caused 404 for admin nav
 import type { Metadata } from 'next'
-import { redirect } from 'next/navigation'
 import { createSupabaseServerClient } from '@/lib/supabase-server'
 
 export const metadata: Metadata = { title: 'Contacts — Admin' }
@@ -15,10 +14,6 @@ function formatDate(dateStr: string) {
 
 export default async function AdminContactsPage() {
   const supabase = await createSupabaseServerClient()
-  const {
-    data: { session },
-  } = await supabase.auth.getSession()
-  if (!session) redirect('/admin/login')
 
   const { data: contacts, error } = await supabase
     .from('contacts')

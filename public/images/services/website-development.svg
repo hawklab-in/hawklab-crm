@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 460" role="img" aria-labelledby="title website-development-desc">
+  <title>Website development illustration</title>
+  <desc id="website-development-desc">A browser window showing website layout blocks and a design canvas.</desc>
+  <rect width="720" height="460" rx="40" fill="#0f172a"/>
+  <rect x="124" y="112" width="472" height="260" rx="36" fill="#1e293b"/>
+  <rect x="148" y="152" width="416" height="178" rx="26" fill="#38bdf8" opacity="0.9"/>
+  <rect x="166" y="176" width="220" height="34" rx="18" fill="#e2e8f0"/>
+  <rect x="166" y="226" width="292" height="26" rx="14" fill="#f8fafc" opacity="0.8"/>
+  <rect x="166" y="266" width="276" height="26" rx="14" fill="#e2e8f0" opacity="0.6"/>
+  <rect x="166" y="306" width="142" height="26" rx="14" fill="#ffffff" opacity="0.3"/>
+  <path d="M244 332h96v28h-96z" fill="#2563eb"/>
+  <path d="M506 198h60v60h-60z" fill="#f97316" rx="14"/>
+  <path d="M518 210h36v36h-36z" fill="#fde68a"/>
+  <circle cx="232" cy="398" r="13" fill="#f8fafc"/>
+  <text x="124" y="430" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="34" font-weight="600">Web Design</text>
+</svg>

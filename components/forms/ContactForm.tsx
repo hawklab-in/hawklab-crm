@@ -14,6 +14,8 @@ const SERVICE_OPTIONS = [
   'Laptop & PC Repair',
   'IT Support & AMC',
   'Software Development',
+  'Website Development',
+  'CRM & E-commerce Development',
   'Automation & AI',
   'Cloud & Networking',
   'CCTV & Intercom',

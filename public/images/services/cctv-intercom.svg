@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 460" role="img" aria-labelledby="title cctv-intercom-desc">
+  <title>CCTV and intercom illustration</title>
+  <desc id="cctv-intercom-desc">A security camera and intercom style icon for CCTV services.</desc>
+  <rect width="720" height="460" rx="40" fill="#0f172a"/>
+  <rect x="156" y="126" width="408" height="236" rx="34" fill="#111827"/>
+  <ellipse cx="360" cy="248" rx="128" ry="88" fill="#1e293b"/>
+  <circle cx="360" cy="248" r="48" fill="#38bdf8"/>
+  <circle cx="360" cy="248" r="20" fill="#f8fafc"/>
+  <path d="M320 238h80" stroke="#fbbf24" stroke-width="14" stroke-linecap="round"/>
+  <path d="M304 278h112" stroke="#fbbf24" stroke-width="14" stroke-linecap="round"/>
+  <rect x="204" y="184" width="60" height="38" rx="16" fill="#2563eb"/>
+  <rect x="456" y="184" width="60" height="38" rx="16" fill="#22c55e"/>
+  <path d="M220 184l-22-34 18-10 22 34-18 10z" fill="#f97316"/>
+  <text x="128" y="430" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="34" font-weight="600">Security</text>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 460" role="img" aria-labelledby="title server-setup-desc">
+  <title>Server setup illustration</title>
+  <desc id="server-setup-desc">A server rack with network status lights and server hardware details.</desc>
+  <rect width="720" height="460" rx="40" fill="#0f172a"/>
+  <rect x="170" y="114" width="380" height="232" rx="38" fill="#111827"/>
+  <rect x="204" y="150" width="312" height="40" rx="18" fill="#2563eb"/>
+  <rect x="204" y="206" width="312" height="28" rx="14" fill="#f8fafc" opacity="0.75"/>
+  <rect x="204" y="248" width="312" height="28" rx="14" fill="#f8fafc" opacity="0.75"/>
+  <rect x="204" y="294" width="312" height="28" rx="14" fill="#f8fafc" opacity="0.75"/>
+  <circle cx="266" cy="284" r="10" fill="#22c55e"/>
+  <circle cx="298" cy="284" r="10" fill="#f97316"/>
+  <circle cx="330" cy="284" r="10" fill="#38bdf8"/>
+  <circle cx="362" cy="284" r="10" fill="#a855f7"/>
+  <path d="M336 346h88v18h-88z" fill="#1e293b"/>
+  <text x="142" y="430" fill="#cbd5e1" font-family="Inter, sans-serif" font-size="34" font-weight="600">Server</text>
+</svg>

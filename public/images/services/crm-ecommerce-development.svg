@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 460" role="img" aria-labelledby="title crm-ecommerce-development-desc">
+  <title>CRM and e-commerce development illustration</title>
+  <desc id="crm-ecommerce-development-desc">A dashboard with a cart and customer data elements for CRM and e-commerce.</desc>
+  <rect width="720" height="460" rx="40" fill="#0f172a"/>
+  <rect x="118" y="120" width="484" height="238" rx="34" fill="#111827"/>
+  <rect x="148" y="156" width="188" height="38" rx="18" fill="#38bdf8"/>
+  <rect x="148" y="208" width="364" height="24" rx="12" fill="#f8fafc" opacity="0.8"/>
+  <rect x="148" y="246" width="264" height="24" rx="12" fill="#f8fafc" opacity="0.7"/>
+  <rect x="148" y="286" width="224" height="24" rx="12" fill="#f8fafc" opacity="0.6"/>
+  <rect x="420" y="162" width="160" height="116" rx="24" fill="#f97316" opacity="0.95"/>
+  <circle cx="484" cy="220" r="20" fill="#ffffff"/>
+  <path d="M474 208h20v24h-20z" fill="#111827"/>
+  <path d="M404 334h188v38H404z" fill="#0ea5e9"/>
+  <path d="M418 350h24v10h-24z" fill="#0f172a"/>
+  <text x="118" y="430" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="34" font-weight="600">CRM + Store</text>
+</svg>

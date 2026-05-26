@@ -22,6 +22,8 @@ const SERVICES = [
   { id: 'laptop-repair',        label: 'Laptop & PC Repair',  category: 'hardware' },
   { id: 'it-support-amc',       label: 'IT Support / AMC',    category: 'support'  },
   { id: 'software-development', label: 'Software Dev',        category: 'software' },
+  { id: 'website-development',  label: 'Website Development',  category: 'software' },
+  { id: 'crm-ecommerce-development', label: 'CRM & E-commerce Dev', category: 'software' },
   { id: 'automation-ai',        label: 'Automation & AI',     category: 'software' },
   { id: 'cloud-networking',     label: 'Cloud & Networking',  category: 'support'  },
   { id: 'cctv-intercom',        label: 'CCTV & Intercom',     category: 'security' },
